@@ -1,0 +1,3461 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="vitals">
+<title>E-Learning GDTC 12: Bóng Rổ – THPT Huỳnh Tấn Phát</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/tabler-icons.min.css">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Vitals Style Tokens */
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+
+  /* Fonts (Vietnamese-safe fallback stacked cleanly after Vitals faces) */
+  --font-headline: 'Figtree', 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', 'Be Vietnam Pro', sans-serif;
+  --font-label: 'Figtree', 'Be Vietnam Pro', sans-serif;
+
+  /* Shape */
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+
+  /* Style Effects */
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+  /* 2. Shared Tokens (Design Foundation) */
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+
+  /* Extended Surface Tints Harmonized with Vitals */
+  --positive-soft: #eaf5ee;
+  --positive-border: #b7dec5;
+  --warning-soft: #fdf5e7;
+  --warning-border: #edd09a;
+  --error-soft: #fbeceb;
+  --error-border: #eabbb8;
+  --indigo-soft: #eff0fa;
+  --indigo-border: #c9cbe8;
+  --backdrop-scrim: rgb(27 43 51 / 0.55);
+
+  /* 3x3 Court Diagram Tokens */
+  --court-apron: #1b2b33;
+  --court-floor: #d97724;
+  --court-two-pt: #e58a38;
+  --court-key: #ee9e54;
+  --court-line: #ffffff;
+  --court-rim: #fde047;
+  --court-nocharge: rgb(179 38 30 / 0.35);
+
+  /* Type Scale (Narrative + Embedded Tools) */
+  --display-size: clamp(1.5rem, 1.25rem + 1.1vw, 2rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: 1rem;
+  --label-size: 0.75rem;
+
+  /* Spacing Scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* App Shell Layout */
+.app-shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  min-height: 100vh;
+  border-top: var(--top-bar);
+  background: var(--surface-container-low);
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--background);
+  border-right: var(--card-border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  z-index: 30;
+}
+
+.sidebar-brand {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--rounded);
+  background: var(--primary);
+  color: var(--on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.brand-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 800;
+  color: var(--on-surface);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.sidebar-close-btn {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.progress-panel {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container-low);
+  border-bottom: var(--card-border);
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+}
+
+.progress-pct {
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--tertiary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.progress-meta {
+  margin-top: var(--space-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.scorm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+  display: inline-block;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.nav-group-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  padding: 0 var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.nav-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.nav-item {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.nav-item:hover {
+  background: var(--surface-container-low);
+  border-color: var(--outline-variant);
+}
+
+.nav-item.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.nav-item-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.nav-item-left i {
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.nav-item.is-active .nav-item-left i {
+  color: var(--on-primary);
+}
+
+.nav-item-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-badge-done {
+  color: var(--tertiary);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.nav-item.is-active .nav-badge-done {
+  color: var(--on-primary);
+}
+
+.nav-badge-todo {
+  font-size: var(--label-size);
+  padding: 2px 6px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-primary-container);
+  flex-shrink: 0;
+}
+
+.nav-item.is-active .nav-badge-todo {
+  background: var(--on-primary-container);
+  color: var(--on-primary);
+}
+
+.sidebar-footer {
+  padding: var(--space-md) var(--space-lg);
+  border-top: var(--card-border);
+  background: var(--background);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 44px;
+  color: var(--primary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--on-primary-container);
+}
+
+/* Workspace Column */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.topbar {
+  background: var(--background);
+  border-bottom: var(--card-border);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.menu-toggle-btn {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.breadcrumb-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.lesson-heading {
+  margin: 2px 0 0 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid transparent;
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  text-decoration: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+}
+
+.btn-success {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: var(--secondary);
+}
+
+.btn-secondary {
+  background: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container-low);
+}
+
+.btn-ghost {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+
+.btn-done {
+  background: var(--positive-soft);
+  color: var(--secondary);
+  border-color: var(--positive-border);
+}
+
+.btn-done:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+
+/* Student Info Persistent Strip */
+.student-strip {
+  background: var(--background);
+  border-bottom: var(--card-border);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.student-strip-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.field-required {
+  color: var(--error);
+}
+
+.field-input, .field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.field-select {
+  padding-right: 2.25rem;
+}
+
+.field-input:focus, .field-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-container);
+}
+
+.field-input.is-error {
+  border-color: var(--error);
+  background: var(--error-soft);
+}
+
+.field-error-text {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--error);
+  margin-top: 2px;
+}
+
+/* Reassurance Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--positive-soft);
+  color: var(--secondary);
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.chip[data-status="info"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.chip[data-status="warn"] {
+  background: var(--warning-soft);
+  color: var(--on-surface);
+  border: 1px solid var(--warning-border);
+}
+
+.chip[data-status="alert"] {
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  padding: var(--space-lg);
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: 0;
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.page-grid * { min-width: 0; }
+
+/* Cards & Vitals Treatments */
+.card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="warn"] { border-left-color: var(--data-3); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+.status-card[data-status="indigo"] { border-left-color: var(--data-4); }
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--rounded);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--on-surface);
+}
+
+.sub-heading {
+  margin: 0 0 var(--space-sm) 0;
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.lede {
+  margin: var(--space-sm) 0 0 0;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  line-height: 1.6;
+}
+
+.hero-banner {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: 6px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+
+.hero-title {
+  margin: var(--space-sm) 0 0 0;
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+  color: var(--on-surface);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.five-step-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.callout-panel {
+  background: var(--primary-container);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--on-primary-container);
+}
+
+.bullet-list {
+  margin: var(--space-sm) 0 0 0;
+  padding-left: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.muted-note {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+}
+
+/* Nutrition BMR/TEE Calculator */
+.calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.calc-form-box {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.calc-row-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.kpi-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.kpi-tile {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+
+.kpi-tile[data-status="ok"] { border-left-color: var(--tertiary); }
+
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+}
+
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+  margin: var(--space-xs) 0;
+}
+
+.kpi-unit {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.macro-bar {
+  height: 14px;
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  display: flex;
+  margin: var(--space-sm) 0 var(--space-md) 0;
+  border: var(--card-border);
+}
+
+.macro-seg-carb { width: 60%; background: var(--data-3); }
+.macro-seg-fat { width: 25%; background: var(--data-1); }
+.macro-seg-pro { width: 15%; background: var(--data-2); }
+
+.macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.macro-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* Tables (Workout Plan & Info) */
+.table-wrap {
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  background: var(--background);
+}
+
+.vitals-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  min-width: 680px;
+}
+
+.vitals-table th {
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.vitals-table td {
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+
+.table-input {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+}
+
+.table-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Interactive 3x3 Court */
+.court-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.court-canvas-box {
+  background: var(--court-apron);
+  padding: var(--space-md);
+  border-radius: var(--rounded-lg);
+  border: var(--card-border);
+}
+
+.court-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.court-clickable {
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+.court-clickable:hover {
+  opacity: 0.9;
+}
+
+.zone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.zone-pill {
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.zone-pill.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* 3D Flip Flashcards (14 Referee Hand Signals) */
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.flashcard-btn {
+  width: 100%;
+  height: 230px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  perspective: 1000px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.flashcard-btn.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flashcard-front {
+  background: var(--background);
+  border: var(--card-border);
+  box-shadow: var(--card-lift);
+}
+
+.flashcard-btn:hover .flashcard-front {
+  border-color: var(--primary);
+}
+
+.flashcard-back {
+  background: var(--on-surface);
+  color: var(--background);
+  border: 2px solid var(--primary);
+  transform: rotateY(180deg);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.flashcard-svg {
+  width: 82px;
+  height: 82px;
+}
+
+/* Quiz & Result Certificate */
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.quiz-option-btn {
+  min-height: 48px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  text-align: left;
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-option-btn:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--primary);
+}
+
+.quiz-option-btn.is-selected {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+
+.quiz-option-btn.is-correct {
+  background: var(--positive-soft);
+  border-color: var(--tertiary);
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.quiz-option-btn.is-wrong {
+  background: var(--error-soft);
+  border-color: var(--error);
+  color: var(--error);
+  font-weight: 600;
+}
+
+.certificate-card {
+  background: var(--background);
+  border: 2px solid var(--primary);
+  border-top: 8px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+
+.cert-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--card-border);
+}
+
+.cert-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+}
+
+.cert-q-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.cert-q-pill {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cert-q-pill.ok {
+  background: var(--positive-soft);
+  color: var(--secondary);
+  border: 1px solid var(--positive-border);
+}
+
+.cert-q-pill.no {
+  background: var(--error-soft);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--card-border);
+}
+
+.submit-drive-panel {
+  margin-top: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--tertiary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.form-url-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background: var(--background);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-sm) 0;
+}
+
+.form-url-text {
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--on-primary-container);
+  word-break: break-all;
+}
+
+/* Bottom Navigation Footer */
+.lesson-footer {
+  background: var(--background);
+  border-top: var(--card-border);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.step-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-dot {
+  height: 10px;
+  width: 10px;
+  border: none;
+  border-radius: var(--rounded-full);
+  background: var(--data-context);
+  cursor: pointer;
+  padding: 0;
+  transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.step-dot.is-done { background: var(--tertiary); }
+.step-dot.is-active { width: 28px; background: var(--primary); }
+
+/* Toast & Inline Confirmation Modal */
+.toast-box {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  z-index: 60;
+  background: var(--on-surface);
+  color: var(--background);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--card-lift);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+
+.toast-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop-scrim);
+  z-index: 70;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.modal-overlay.is-open { display: flex; }
+
+.modal-box {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  max-width: 440px;
+  width: 100%;
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--backdrop-scrim);
+  z-index: 25;
+  display: none;
+}
+
+.sidebar-backdrop.is-open { display: block; }
+
+.hidden { display: none !important; }
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 300px;
+    max-width: 88vw;
+    transform: translateX(-100%);
+    transition: transform var(--dur-short) var(--ease-out);
+    box-shadow: var(--card-lift);
+  }
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+  .sidebar-close-btn,
+  .menu-toggle-btn {
+    display: inline-flex;
+  }
+  .calc-layout,
+  .court-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .student-strip-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .main-content { padding: var(--space-md); }
+  .topbar, .student-strip, .lesson-footer { padding: var(--space-sm) var(--space-md); }
+  .student-strip-inner,
+  .calc-row-2,
+  .kpi-pair,
+  .macro-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step-dots { display: none; }
+  .btn-label-hide-sm { display: none; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #printable-plan, #printable-plan * { visibility: visible; }
+  #printable-plan {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: var(--background);
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell" id="app-shell">
+  <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+  <!-- LEFT SIDEBAR -->
+  <aside id="sidebar" class="sidebar" aria-label="Mục lục bài giảng">
+    <div class="sidebar-brand">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <i class="ti ti-ball-basketball"></i>
+        </div>
+        <div>
+          <div class="brand-kicker">THPT Huỳnh Tấn Phát • vnEdu</div>
+          <h1 class="brand-title">GDTC 12 – BÓNG RỔ</h1>
+        </div>
+      </div>
+      <button type="button" class="sidebar-close-btn" onclick="toggleSidebar()" aria-label="Đóng mục lục">
+        <i class="ti ti-x"></i>
+      </button>
+    </div>
+
+    <div class="progress-panel">
+      <div class="progress-top">
+        <span>Tiến độ hoàn thành</span>
+        <span id="overall-progress-text" class="progress-pct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+        <div id="overall-progress-bar" class="progress-fill"></div>
+      </div>
+      <div class="progress-meta">
+        <span class="scorm-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="scorm-status-text">SCORM 1.2 Sẵn sàng</span>
+        </span>
+        <span id="completed-count-text">0/8 mục</span>
+      </div>
+    </div>
+
+    <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+    <div class="sidebar-footer">
+      <span><i class="ti ti-book"></i> Kết nối tri thức 12</span>
+      <button type="button" class="link-btn" onclick="openResetModal()">Đặt lại tiến độ</button>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle-btn" onclick="toggleSidebar()" aria-label="Mở mục lục bài học">
+          <i class="ti ti-menu-2"></i>
+        </button>
+        <div style="min-width: 0;">
+          <div id="breadcrumb-module" class="breadcrumb-kicker">Học phần 1 • Kiến thức chung</div>
+          <h2 id="current-lesson-title" class="lesson-heading">Tiết 1: Sử dụng các yếu tố tự nhiên</h2>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="mark-complete-btn" class="btn btn-ghost" onclick="toggleCurrentLessonComplete()">
+          <i class="ti ti-circle-check"></i>
+          <span class="btn-label-hide-sm">Hoàn thành tiết</span>
+        </button>
+        <button type="button" class="btn btn-ghost" onclick="toggleFullscreen()" aria-label="Toàn màn hình" title="Toàn màn hình">
+          <i id="fullscreen-icon" class="ti ti-maximize"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- STUDENT INFO STRIP (1) -->
+    <section class="student-strip" aria-label="Thông tin học sinh">
+      <div class="student-strip-inner">
+        <div class="field-group">
+          <label for="global-student-name" class="field-label">
+            <i class="ti ti-user"></i> Họ và tên học sinh <span class="field-required">*</span>
+          </label>
+          <input id="global-student-name" type="text" class="field-input" placeholder="Nhập họ tên đầy đủ (VD: Nguyễn Văn An)" oninput="updateStudentInfo('name', this.value)">
+        </div>
+        <div class="field-group">
+          <label for="global-student-class" class="field-label">
+            <i class="ti ti-school"></i> Lớp <span class="field-required">*</span>
+          </label>
+          <input id="global-student-class" type="text" class="field-input" placeholder="VD: 12A1" oninput="updateStudentInfo('className', this.value)">
+        </div>
+        <div>
+          <span id="student-status-chip" class="chip" data-status="warn">
+            <i class="ti ti-alert-triangle"></i> Chưa đủ thông tin
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSON CONTENT -->
+    <main id="main-content" class="main-content">
+      <div id="lesson-container" class="page-grid"></div>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR (3) -->
+    <footer class="lesson-footer">
+      <button type="button" id="prev-btn" class="btn btn-ghost" onclick="navigateLesson(-1)">
+        <i class="ti ti-arrow-left"></i>
+        <span>Bài trước</span>
+      </button>
+
+      <div class="step-dots" id="step-dots" aria-label="Điều hướng nhanh các tiết học"></div>
+
+      <button type="button" id="next-btn" class="btn btn-primary" onclick="handleNextOrComplete()">
+        <span id="next-btn-label">Tiếp theo</span>
+        <i id="next-btn-icon" class="ti ti-arrow-right"></i>
+      </button>
+    </footer>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast-box" class="toast-box" role="status" aria-live="polite">
+  <i id="toast-icon" class="ti ti-circle-check"></i>
+  <span id="toast-message">Thông báo</span>
+</div>
+
+<!-- RESET MODAL (Replaces confirm) -->
+<div id="reset-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+  <div class="modal-box">
+    <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+      <span class="section-num"><i class="ti ti-rotate-2"></i></span>
+      <h3 id="reset-modal-title" class="sub-heading" style="margin: 0;">Đặt lại tiến độ học tập?</h3>
+    </div>
+    <p class="muted-note" style="margin-bottom: var(--space-lg);">
+      Toàn bộ trạng thái hoàn thành các tiết học và điểm số bài trắc nghiệm sẽ được đưa về 0%. Bạn có chắc chắn muốn tiếp tục?
+    </p>
+    <div style="display: flex; justify-content: flex-end; gap: var(--space-sm);">
+      <button type="button" class="btn btn-ghost" onclick="closeResetModal()">Huỷ bỏ</button>
+      <button type="button" class="btn btn-primary" onclick="confirmResetProgress()">Đồng ý đặt lại</button>
+    </div>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+/* ==========================================================================
+   1. SCORM 1.2 LMS WRAPPER
+   ========================================================================== */
+const SCORM = {
+  api: null,
+  initialized: false,
+  findAPI(win) {
+    let attempts = 0;
+    while (win && (win.API == null) && (win.parent != null) && (win.parent !== win)) {
+      attempts++;
+      if (attempts > 10) return null;
+      win = win.parent;
+    }
+    return win ? (win.API || null) : null;
+  },
+  init() {
+    try {
+      this.api = this.findAPI(window);
+      if (!this.api && window.opener) {
+        this.api = this.findAPI(window.opener);
+      }
+      if (this.api) {
+        const res = this.api.LMSInitialize(``);
+        this.initialized = (res === `true` || res === true);
+        if (this.initialized) {
+          const status = this.api.LMSGetValue(`cmi.core.lesson_status`);
+          if (status === `not attempted` || status === ``) {
+            this.api.LMSSetValue(`cmi.core.lesson_status`, `incomplete`);
+            this.api.LMSCommit(``);
+          }
+        }
+      }
+    } catch (e) {
+      console.warn(`SCORM standalone mode active.`);
+    }
+  },
+  setProgress(percent, quizScore) {
+    try {
+      if (!this.initialized || !this.api) return;
+      if (quizScore !== null && quizScore !== undefined) {
+        this.api.LMSSetValue(`cmi.core.score.raw`, String(quizScore));
+        this.api.LMSSetValue(`cmi.core.score.min`, `0`);
+        this.api.LMSSetValue(`cmi.core.score.max`, `10`);
+      }
+      if (percent >= 100) {
+        this.api.LMSSetValue(`cmi.core.lesson_status`, `completed`);
+      } else {
+        this.api.LMSSetValue(`cmi.core.lesson_status`, `incomplete`);
+      }
+      this.api.LMSCommit(``);
+    } catch (e) {
+      console.warn(`SCORM commit error:`, e);
+    }
+  },
+  finish() {
+    try {
+      if (this.initialized && this.api) {
+        this.api.LMSFinish(``);
+      }
+    } catch (e) {}
+  }
+};
+
+/* ==========================================================================
+   2. CURRICULUM & LESSON DATA (All strings in backtick template literals)
+   ========================================================================== */
+const CURRICULUM = [
+  {
+    id: `hp1-t1`,
+    module: `Học phần 1 • Kiến thức chung`,
+    shortTitle: `Tiết 1: Yếu tố tự nhiên`,
+    title: `Tiết 1: Sử dụng các yếu tố tự nhiên để rèn luyện sức khoẻ & phát triển thể chất`,
+    duration: `45 phút`,
+    icon: `ti-sun`
+  },
+  {
+    id: `hp1-t2`,
+    module: `Học phần 1 • Kiến thức chung`,
+    shortTitle: `Tiết 2: Dinh dưỡng & BMR/TEE`,
+    title: `Tiết 2: Sử dụng dinh dưỡng để rèn luyện sức khoẻ & Tính chỉ số BMR/TEE`,
+    duration: `45 phút`,
+    icon: `ti-apple`
+  },
+  {
+    id: `hp2-t1`,
+    module: `Học phần 2 • Chủ đề 1 – Bài 1`,
+    shortTitle: `Tiết 3: Vai trò môn Bóng rổ`,
+    title: `Tiết 3 (Bài 1): Vai trò, ảnh hưởng của môn Bóng rổ đối với sức khoẻ và xã hội`,
+    duration: `45 phút`,
+    icon: `ti-heartbeat`
+  },
+  {
+    id: `hp2-t2`,
+    module: `Học phần 2 • Chủ đề 1 – Bài 1`,
+    shortTitle: `Tiết 4: Lập kế hoạch tập luyện`,
+    title: `Tiết 4 (Bài 1): Quy trình 5 bước & Công cụ lập kế hoạch tập luyện Bóng rổ`,
+    duration: `45 phút`,
+    icon: `ti-calendar-check`
+  },
+  {
+    id: `hp3-t1`,
+    module: `Học phần 2 • Chủ đề 1 – Bài 2`,
+    shortTitle: `Tiết 5: Sân bãi & Luật 3x3 cơ bản`,
+    title: `Tiết 5 (Bài 2): Sân thi đấu, trang thiết bị, thời gian & cách tính điểm Bóng rổ 3×3`,
+    duration: `45 phút`,
+    icon: `ti-layout-board`
+  },
+  {
+    id: `hp3-t2`,
+    module: `Học phần 2 • Chủ đề 1 – Bài 2`,
+    shortTitle: `Tiết 6: Luật lỗi, ném phạt & 12s`,
+    title: `Tiết 6 (Bài 2): Quy định về lỗi, ném phạt, cách chơi bóng và Luật 12 giây`,
+    duration: `45 phút`,
+    icon: `ti-stopwatch`
+  },
+  {
+    id: `hp3-t3`,
+    module: `Học phần 2 • Chủ đề 1 – Bài 2`,
+    shortTitle: `Tiết 7: Phương pháp trọng tài 3x3`,
+    title: `Tiết 7 (Bài 2): Phương pháp trọng tài & Hệ thống kí hiệu tay FIBA 3×3`,
+    duration: `45 phút`,
+    icon: `ti-hand-stop`
+  },
+  {
+    id: `quiz`,
+    module: `Đánh giá tổng kết`,
+    shortTitle: `Kiểm tra – Đánh giá cuối bài`,
+    title: `Kiểm tra – Đánh giá tổng hợp (10 câu hỏi trắc nghiệm thang điểm 10)`,
+    duration: `15 phút`,
+    icon: `ti-award`
+  }
+];
+
+const COURT_ZONES = {
+  dimensions: {
+    title: `Kích thước sân thi đấu tiêu chuẩn (Điều 2)`,
+    badge: `15m × 11m`,
+    desc: `Sân thi đấu bóng rổ 3×3 tiêu chuẩn có chiều rộng 15 m và chiều dài 11 m (tương đương một nửa sân bóng rổ 5×5 truyền thống). Các đường kẻ rộng 5 cm, màu sắc tương phản rõ với mặt sân. Khu vực phụ cận an toàn bên ngoài đường biên: 1,5 m hai bên biên dọc, 2 m phía sau cột rổ và 1 m phía đối diện cột rổ.`
+  },
+  arc2pt: {
+    title: `Đường vòng cung 2 điểm (6,75 m)`,
+    badge: `2 Điểm`,
+    desc: `Đường vòng cung cách tâm hình chiếu vòng rổ xuống mặt sân là 6,75 m. Mọi cú ném rổ thành công khi người ném đứng hoàn toàn bên ngoài đường vòng cung này (cả 2 chân không chạm vạch) được tính 2 điểm. Khi chuyển đổi từ phòng thủ sang tấn công, bóng bắt buộc phải được đưa ra ngoài vạch này.`
+  },
+  zone1pt: {
+    title: `Khu vực bên trong đường vòng cung`,
+    badge: `1 Điểm`,
+    desc: `Tất cả các pha ném rổ thành công được thực hiện bên trong khu vực đường vòng cung (hoặc chân chạm vạch 6,75 m) đều được tính 1 điểm. Nếu bị phạm lỗi khi đang thực hiện động tác ném rổ không thành công trong khu vực này, vận động viên được hưởng 1 quả ném phạt.`
+  },
+  freethrow: {
+    title: `Vạch ném phạt (5,80 m)`,
+    badge: `1 Điểm / quả`,
+    desc: `Vạch ném phạt cách đường biên cuối sân (phía cột rổ) 5,80 m. Mỗi quả ném phạt thành công được tính 1 điểm. Khi một đội phạm từ lỗi đồng đội thứ 7, 8, 9 trở đi, đối phương được hưởng 2 quả ném phạt tại vạch này.`
+  },
+  nocharge: {
+    title: `Nửa vòng tròn không phạt lỗi tấn công (1,25 m)`,
+    badge: `Bán kính 1,25m`,
+    desc: `Nằm ngay phía dưới rổ với bán kính 1,25 m tính từ tâm vòng rổ. Sau khi bóng vào rổ, đội không ghi điểm dẫn hoặc chuyền bóng trực tiếp từ khu vực dưới rổ ra ngoài vạch 2 điểm; đội phòng thủ không được phép cản phá bóng trong khu vực nửa vòng tròn này.`
+  },
+  subzone: {
+    title: `Khu vực thay người & Bàn thư kí`,
+    badge: `Biên đối diện rổ`,
+    desc: `Việc thay người được thực hiện tự do trong tình huống bóng chết (trước khi giao bóng check-ball hoặc trước ném phạt) tại phía sau đường biên ngang đối diện bảng rổ. Cầu thủ dự bị chỉ vào sân sau khi đồng đội bước ra ngoài và có sự tiếp xúc cơ thể (đập tay), không cần báo trọng tài.`
+  }
+};
+
+const REFEREE_SIGNALS = [
+  { id: 1, category: `Ghi điểm`, name: `1 Điểm`, gesture: `Gập 1 ngón tay (ngón trỏ) và chỉ cổ tay hướng xuống dưới.`, svg: `<circle cx="50" cy="30" r="12" fill="var(--data-2)"/><path d="M35 85 L35 50 L48 50 L48 35 L54 35 L54 55 L65 55 L65 85 Z" fill="var(--on-surface)"/>` },
+  { id: 2, category: `Ghi điểm`, name: `2 Điểm`, gesture: `Một tay đưa thẳng lên cao (3 ngón mở) xác định vị trí ném 2 điểm; cả 2 tay đưa lên cao khi bóng vào rổ tính 2 điểm.`, svg: `<circle cx="50" cy="35" r="10" fill="var(--on-surface)"/><path d="M30 85 L30 50 L20 15 M70 85 L70 50 L80 15" stroke="var(--data-2)" stroke-width="6" stroke-linecap="round"/>` },
+  { id: 3, category: `Phạm luật`, name: `Vi phạm luật 3 giây`, gesture: `Đưa một cánh tay thẳng ra phía trước với 3 ngón tay xoè ra (ngón cái giữ ngón út).`, svg: `<circle cx="50" cy="32" r="10" fill="var(--on-surface)"/><path d="M40 50 L75 50" stroke="var(--on-surface)" stroke-width="6"/><path d="M75 50 L85 40 M75 50 L88 50 M75 50 L85 60" stroke="var(--data-3)" stroke-width="4" stroke-linecap="round"/>` },
+  { id: 4, category: `Phạm luật`, name: `Vi phạm luật 5 giây`, gesture: `Đưa bàn tay thẳng ra phía trước với cả 5 ngón tay xoè rộng (báo hiệu lỗi quay lưng quá 5 giây hoặc giữ bóng 5 giây).`, svg: `<circle cx="50" cy="32" r="10" fill="var(--on-surface)"/><circle cx="75" cy="50" r="13" fill="var(--data-3)"/><text x="75" y="54" font-size="12" font-weight="bold" fill="var(--background)" text-anchor="middle">5s</text>` },
+  { id: 5, category: `Phạm luật`, name: `Hết giờ tấn công 12 giây`, gesture: `Đưa các đầu ngón tay của một bàn tay chạm lên đỉnh vai cùng bên.`, svg: `<circle cx="50" cy="28" r="10" fill="var(--on-surface)"/><path d="M35 45 Q50 40 65 45 L72 65 L58 43" stroke="var(--data-3)" stroke-width="5" fill="none" stroke-linecap="round"/>` },
+  { id: 6, category: `Phạm luật`, name: `Hai lần dẫn bóng`, gesture: `Hai bàn tay úp xuống trước ngực, thực hiện động tác vung nhẹ luân phiên lên – xuống.`, svg: `<circle cx="50" cy="28" r="10" fill="var(--on-surface)"/><path d="M25 55 L42 55 M58 65 L75 65" stroke="var(--data-3)" stroke-width="6" stroke-linecap="round"/><path d="M33 45 L33 65 M67 52 L67 72" stroke="var(--on-surface)" stroke-width="2" stroke-dasharray="3"/>` },
+  { id: 7, category: `Phạm luật`, name: `Ngửa bóng (Mang bóng)`, gesture: `Một bàn tay đưa ra trước ngực, xoay úp lòng bàn tay nửa vòng từ ngửa sang úp.`, svg: `<circle cx="50" cy="28" r="10" fill="var(--on-surface)"/><path d="M35 58 Q50 45 65 58" stroke="var(--data-3)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 52 L66 59 L58 60" fill="var(--data-3)"/>` },
+  { id: 8, category: `Lỗi cá nhân`, name: `Nắm giữ người (Holding)`, gesture: `Một tay nắm chặt lấy cổ tay của tay còn lại và ấn nhẹ xuống phía trước ngực.`, svg: `<circle cx="50" cy="26" r="10" fill="var(--on-surface)"/><path d="M50 42 L50 75" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="58" r="8" fill="var(--error)"/>` },
+  { id: 9, category: `Lỗi cá nhân`, name: `Cản người / Yểm hộ trái luật`, gesture: `Đưa hai bàn tay chống vào hai bên hông (báo hiệu lỗi cản người của phòng thủ hoặc yểm hộ trái luật của tấn công).`, svg: `<circle cx="50" cy="26" r="10" fill="var(--on-surface)"/><path d="M40 42 L28 56 L38 68 M60 42 L72 56 L62 68" stroke="var(--error)" stroke-width="5" fill="none" stroke-linecap="round"/>` },
+  { id: 10, category: `Lỗi cá nhân`, name: `Đẩy người (Pushing)`, gesture: `Hai bàn tay mở hướng về phía trước, mô phỏng động tác đẩy ra phía trước ngực.`, svg: `<circle cx="50" cy="26" r="10" fill="var(--on-surface)"/><path d="M35 55 L25 55 M65 55 L75 55" stroke="var(--error)" stroke-width="6" stroke-linecap="round"/><path d="M30 45 L30 65 M70 45 L70 65" stroke="var(--on-surface)" stroke-width="3"/>` },
+  { id: 11, category: `Lỗi cá nhân`, name: `Dùng tay trái luật`, gesture: `Một cánh tay đưa ngang trước ngực, bàn tay còn lại đập nhẹ vào cẳng tay.`, svg: `<circle cx="50" cy="26" r="10" fill="var(--on-surface)"/><path d="M28 55 L72 55" stroke="var(--on-surface)" stroke-width="6" stroke-linecap="round"/><path d="M50 40 L50 55" stroke="var(--error)" stroke-width="5" stroke-linecap="round"/>` },
+  { id: 12, category: `Lỗi cá nhân`, name: `Giữ bóng tông người`, gesture: `Một tay nắm chặt thành nắm đấm đấm mạnh vào lòng bàn tay mở của tay còn lại.`, svg: `<circle cx="50" cy="26" r="10" fill="var(--on-surface)"/><path d="M62 42 L62 72" stroke="var(--on-surface)" stroke-width="5"/><path d="M35 57 L58 57" stroke="var(--error)" stroke-width="6" stroke-linecap="round"/>` },
+  { id: 13, category: `Lỗi cá nhân`, name: `Vung khuỷu tay`, gesture: `Gập khuỷu tay và thực hiện động tác vung khuỷu tay mạnh ra phía sau.`, svg: `<circle cx="50" cy="26" r="10" fill="var(--on-surface)"/><path d="M45 48 L72 48 L60 62" stroke="var(--error)" stroke-width="5" fill="none" stroke-linecap="round"/>` },
+  { id: 14, category: `Lỗi cá nhân`, name: `Đánh vào đầu`, gesture: `Đưa một bàn tay lên mô phỏng động tác vỗ nhẹ vào vùng đầu để báo hiệu lỗi va chạm vùng đầu.`, svg: `<circle cx="50" cy="30" r="11" fill="var(--on-surface)"/><path d="M68 50 Q72 22 54 20" stroke="var(--error)" stroke-width="5" fill="none" stroke-linecap="round"/>` }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    q: `Khi mới bắt đầu tập luyện thể dục thể thao dưới ánh sáng mặt trời, thời gian tiếp xúc hợp lí trong những ngày đầu là bao nhiêu?`,
+    options: [`Từ 5 – 10 phút`, `Từ 30 – 45 phút`, `Từ 60 – 90 phút`, `Trên 2 tiếng mỗi ngày`],
+    answer: 0,
+    explain: `Theo SGK GDTC 12, trong thời gian đầu chỉ nên tập luyện dưới ánh sáng mặt trời khoảng 5 – 10 phút, sau đó tăng dần 5 – 10 phút mỗi ngày nhưng không quá 30 – 40 phút.`
+  },
+  {
+    q: `Trong khẩu phần ăn cân bằng hằng ngày, chất bột đường (carbohydrate) nên chiếm tỉ lệ bao nhiêu phần trăm tổng năng lượng?`,
+    options: [`10 – 20%`, `20 – 35%`, `45 – 65%`, `70 – 85%`],
+    answer: 2,
+    explain: `Chất bột đường là nguồn cung cấp năng lượng chính (4 kcal/g), nên chiếm khoảng 45 – 65% tổng năng lượng, trong đó tối đa 10% từ carbohydrate đơn giản.`
+  },
+  {
+    q: `Công thức tính tổng nhu cầu năng lượng tiêu hao trong ngày (TEE) dựa trên chỉ số chuyển hoá cơ bản (BMR) là gì?`,
+    options: [`TEE = BMR + Hệ số hoạt động`, `TEE = BMR × Hệ số hoạt động`, `TEE = BMR / Hệ số hoạt động`, `TEE = (BMR × 2) – Hệ số hoạt động`],
+    answer: 1,
+    explain: `Tổng nhu cầu năng lượng tiêu hao trong ngày được tính bằng công thức: TEE = BMR × Hệ số hoạt động (từ 1,2 đến 1,9 tuỳ mức độ vận động).`
+  },
+  {
+    q: `Tập luyện môn Bóng rổ thường xuyên kích thích não bộ sản sinh các chất hoá học nào giúp giảm căng thẳng, mang lại cảm giác hưng phấn?`,
+    options: [`Insulin, Adrenaline, Cortisol`, `Endorphin, Dopamine, Serotonin`, `Hemoglobin, Myoglobin, Collagen`, `Melatonin, Thyroxine, Estrogen`],
+    answer: 1,
+    explain: `Tập luyện và thi đấu bóng rổ kích thích cơ thể sản sinh Endorphin, Dopamine, Serotonin giúp ổn định tâm trạng, giảm đau và giải toả căng thẳng.`
+  },
+  {
+    q: `Quy trình lập kế hoạch tập luyện môn Bóng rổ gồm bao nhiêu bước cơ bản?`,
+    options: [`3 bước`, `4 bước`, `5 bước`, `6 bước`],
+    answer: 2,
+    explain: `Quy trình gồm 5 bước: (1) Xác định mục đích → (2) Xác định thời gian → (3) Xây dựng mục tiêu → (4) Dự kiến nội dung, biện pháp → (5) Đánh giá kết quả tập luyện.`
+  },
+  {
+    q: `Kích thước tiêu chuẩn của sân thi đấu bóng rổ 3×3 theo Luật FIBA là bao nhiêu?`,
+    options: [`15 m (rộng) × 11 m (dài)`, `28 m (dài) × 15 m (rộng)`, `14 m (rộng) × 10 m (dài)`, `18 m (rộng) × 12 m (dài)`],
+    answer: 0,
+    explain: `Theo Điều 2 Luật bóng rổ FIBA 3×3, sân thi đấu tiêu chuẩn có kích thước 15 m (rộng) × 11 m (dài), đường vòng cung 2 điểm bán kính 6,75 m.`
+  },
+  {
+    q: `Trong thi đấu bóng rổ 3×3 chính thức, trận đấu sẽ kết thúc sớm trước thời gian 10 phút nếu một đội ghi được bao nhiêu điểm trước?`,
+    options: [`15 điểm`, `18 điểm`, `21 điểm`, `25 điểm`],
+    answer: 2,
+    explain: `Thời gian thi đấu chính thức là 10 phút. Tuy nhiên, nếu một đội ghi được 21 điểm hoặc hơn trước khi hết 10 phút thì sẽ thắng ngay lập tức (không áp dụng trong hiệp phụ).`
+  },
+  {
+    q: `Nếu tỉ số hoà sau 10 phút thi đấu chính thức ở bóng rổ 3×3, đội nào sẽ giành chiến thắng trong hiệp phụ?`,
+    options: [`Đội ghi được thêm 1 điểm trước`, `Đội ghi được thêm 2 điểm trước`, `Đội ghi nhiều điểm hơn sau 3 phút`, `Đội thắng trong loạt ném phạt luân lưu`],
+    answer: 1,
+    explain: `Theo Điều 8 Luật FIBA 3×3, sau 1 phút nghỉ trước hiệp phụ, đội nào ghi được thêm 2 điểm trước trong hiệp phụ sẽ là đội thắng cuộc.`
+  },
+  {
+    q: `Trong bóng rổ 3×3, khi một đội phạm lỗi đồng đội từ lần thứ 10 trở đi, đối phương sẽ được hưởng hình phạt như thế nào?`,
+    options: [`1 quả ném phạt`, `2 quả ném phạt`, `2 quả ném phạt và quyền kiểm soát bóng`, `1 quả ném phạt và quyền kiểm soát bóng`],
+    answer: 2,
+    explain: `Lỗi đồng đội thứ 7, 8, 9 bị phạt 2 quả ném phạt. Từ lỗi đồng đội thứ 10 trở đi, đối phương được hưởng 2 quả ném phạt VÀ được quyền kiểm soát bóng.`
+  },
+  {
+    q: `Kí hiệu trọng tài "đưa các đầu ngón tay của một bàn tay chạm lên đỉnh vai cùng bên" báo hiệu tình huống gì?`,
+    options: [`Vi phạm luật 5 giây`, `Hết giờ tấn công 12 giây`, `Lỗi giữ bóng tông người`, `Ghi được 2 điểm`],
+    answer: 1,
+    explain: `Ngón tay chạm vào đỉnh vai cùng bên là kí hiệu chuẩn của trọng tài bóng rổ 3×3 khi hết thời gian 12 giây của một đợt tấn công (shot clock violation).`
+  }
+];
+
+const DEFAULT_PLAN_DATA = [
+  { day: `Thứ 2`, content: `Khởi động chuyên môn; Kĩ thuật di chuyển đổi hướng hình chữ V`, duration: `60 phút`, method: `Tập cá nhân & cặp đôi tại sân trường`, eval: `Đạt – Chuyển hướng nhanh` },
+  { day: `Thứ 4`, content: `Kĩ thuật chuyền bóng 1 tay trên cao & Kĩ thuật xoay người 180° ném rổ`, duration: `75 phút`, method: `Tập theo nhóm 4 người`, eval: `Tỉ lệ ném trúng 7/10 quả` },
+  { day: `Thứ 6`, content: `Chặn người tranh bóng bật bảng & Đấu tập 3×3 áp dụng luật FIBA`, duration: `75 phút`, method: `Chia đội thi đấu 3×3`, eval: `Phối hợp đồng đội tốt` }
+];
+
+const GOOGLE_FORM_SHORT_LINK = `forms.gle/VLBRxogDhLPudGC7A`;
+
+/* ==========================================================================
+   3. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+   ========================================================================== */
+let state = {
+  currentIndex: 0,
+  completedLessons: [],
+  studentName: ``,
+  studentClass: ``,
+  quizSubmitted: false,
+  userAnswers: {},
+  quizScore: null,
+  quizCompletedAt: ``,
+  quizCode: ``,
+  activeCourtZone: `dimensions`,
+  flippedCards: {},
+  nutritionInputs: {
+    gender: `male`,
+    age: 17,
+    weight: 52,
+    height: 162,
+    activity: `1.375`
+  },
+  planMeta: {
+    purpose: `Nâng cao sức bền và thuần thục kĩ thuật ném rổ`,
+    time: `3 buổi/tuần (16h30 – 17h45)`
+  },
+  planData: JSON.parse(JSON.stringify(DEFAULT_PLAN_DATA))
+};
+
+let lastDownloadedFilename = ``;
+let showDriveGuide = false;
+
+window.addEventListener(`DOMContentLoaded`, async () => {
+  SCORM.init();
+  await loadAppState();
+  syncStudentInputsToDOM();
+  renderSidebar();
+  renderLesson(state.currentIndex);
+  updateProgressUI();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+});
+
+window.addEventListener(`beforeunload`, () => {
+  SCORM.finish();
+});
+
+async function loadAppState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (typeof saved.currentIndex === `number` && saved.currentIndex >= 0 && saved.currentIndex < CURRICULUM.length) {
+          state.currentIndex = saved.currentIndex;
+        }
+        if (Array.isArray(saved.completedLessons)) state.completedLessons = saved.completedLessons;
+        if (typeof saved.studentName === `string`) state.studentName = saved.studentName;
+        if (typeof saved.studentClass === `string`) state.studentClass = saved.studentClass;
+        if (typeof saved.quizSubmitted === `boolean`) state.quizSubmitted = saved.quizSubmitted;
+        if (saved.userAnswers && typeof saved.userAnswers === `object`) state.userAnswers = saved.userAnswers;
+        if (typeof saved.quizScore === `number` || saved.quizScore === null) state.quizScore = saved.quizScore;
+        if (typeof saved.quizCompletedAt === `string`) state.quizCompletedAt = saved.quizCompletedAt;
+        if (typeof saved.quizCode === `string`) state.quizCode = saved.quizCode;
+        if (typeof saved.activeCourtZone === `string` && COURT_ZONES[saved.activeCourtZone]) state.activeCourtZone = saved.activeCourtZone;
+        if (saved.flippedCards && typeof saved.flippedCards === `object`) state.flippedCards = saved.flippedCards;
+        if (saved.nutritionInputs && typeof saved.nutritionInputs === `object`) {
+          state.nutritionInputs = { ...state.nutritionInputs, ...saved.nutritionInputs };
+        }
+        if (saved.planMeta && typeof saved.planMeta === `object`) {
+          state.planMeta = { ...state.planMeta, ...saved.planMeta };
+        }
+        if (Array.isArray(saved.planData) && saved.planData.length > 0) {
+          state.planData = saved.planData;
+        }
+      }
+    }
+  } catch (e) {
+    console.warn(`Could not restore app state:`, e);
+  }
+}
+
+async function persistAppState() {
+  const pct = Math.round((state.completedLessons.length / CURRICULUM.length) * 100);
+  SCORM.setProgress(pct, state.quizScore);
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState({
+        currentIndex: state.currentIndex,
+        completedLessons: state.completedLessons,
+        studentName: state.studentName,
+        studentClass: state.studentClass,
+        quizSubmitted: state.quizSubmitted,
+        userAnswers: state.userAnswers,
+        quizScore: state.quizScore,
+        quizCompletedAt: state.quizCompletedAt,
+        quizCode: state.quizCode,
+        activeCourtZone: state.activeCourtZone,
+        flippedCards: state.flippedCards,
+        nutritionInputs: state.nutritionInputs,
+        planMeta: state.planMeta,
+        planData: state.planData
+      });
+    }
+  } catch (e) {
+    console.warn(`Could not persist app state:`, e);
+  }
+}
+
+/* ==========================================================================
+   4. STUDENT PROFILE & NAVIGATION HANDLERS
+   ========================================================================== */
+function syncStudentInputsToDOM() {
+  const nameEl = document.getElementById(`global-student-name`);
+  const classEl = document.getElementById(`global-student-class`);
+  if (nameEl) nameEl.value = state.studentName;
+  if (classEl) classEl.value = state.studentClass;
+  updateStudentStatusChip();
+}
+
+function updateStudentInfo(field, value) {
+  if (field === `name`) {
+    state.studentName = value;
+  } else if (field === `className`) {
+    state.studentClass = value;
+  }
+  const globalName = document.getElementById(`global-student-name`);
+  const globalClass = document.getElementById(`global-student-class`);
+  const quizName = document.getElementById(`quiz-student-name`);
+  const quizClass = document.getElementById(`quiz-student-class`);
+  const planStudent = document.getElementById(`plan-student`);
+
+  if (globalName && globalName.value !== state.studentName) globalName.value = state.studentName;
+  if (globalClass && globalClass.value !== state.studentClass) globalClass.value = state.studentClass;
+  if (quizName && quizName.value !== state.studentName) quizName.value = state.studentName;
+  if (quizClass && quizClass.value !== state.studentClass) quizClass.value = state.studentClass;
+  if (planStudent) {
+    planStudent.value = formatStudentDisplay();
+  }
+
+  if (globalName) globalName.classList.remove(`is-error`);
+  if (globalClass) globalClass.classList.remove(`is-error`);
+  if (quizName) quizName.classList.remove(`is-error`);
+  if (quizClass) quizClass.classList.remove(`is-error`);
+
+  const errEl = document.getElementById(`quiz-validation-error`);
+  if (errEl) errEl.classList.add(`hidden`);
+
+  updateStudentStatusChip();
+  persistAppState();
+}
+
+function formatStudentDisplay() {
+  const n = state.studentName.trim();
+  const c = state.studentClass.trim();
+  if (n && c) return `${n} – Lớp ${c}`;
+  if (n) return n;
+  if (c) return `Lớp ${c}`;
+  return ``;
+}
+
+function updateStudentStatusChip() {
+  const chip = document.getElementById(`student-status-chip`);
+  if (!chip) return;
+  const hasBoth = state.studentName.trim().length > 0 && state.studentClass.trim().length > 0;
+  if (hasBoth) {
+    chip.setAttribute(`data-status`, `ok`);
+    chip.innerHTML = `<i class="ti ti-circle-check"></i> Đã lưu: ${escapeHTML(state.studentName.trim())} (${escapeHTML(state.studentClass.trim())})`;
+  } else {
+    chip.setAttribute(`data-status`, `warn`);
+    chip.innerHTML = `<i class="ti ti-alert-triangle"></i> Chưa đủ Họ tên &amp; Lớp`;
+  }
+}
+
+function toggleSidebar() {
+  const sidebar = document.getElementById(`sidebar`);
+  const backdrop = document.getElementById(`sidebar-backdrop`);
+  if (sidebar) sidebar.classList.toggle(`is-open`);
+  if (backdrop) backdrop.classList.toggle(`is-open`);
+}
+
+function toggleFullscreen() {
+  const icon = document.getElementById(`fullscreen-icon`);
+  if (!document.fullscreenElement) {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {
+        showToast(`Trình duyệt chặn tự động toàn màn hình trong khung nhúng.`, `ti-info-circle`);
+      });
+    }
+    if (icon) icon.className = `ti ti-minimize`;
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen();
+    if (icon) icon.className = `ti ti-maximize`;
+  }
+}
+
+function showToast(msg, iconClass) {
+  const box = document.getElementById(`toast-box`);
+  const msgEl = document.getElementById(`toast-message`);
+  const iconEl = document.getElementById(`toast-icon`);
+  if (!box || !msgEl || !iconEl) return;
+  msgEl.textContent = msg;
+  iconEl.className = `ti ${iconClass || `ti-circle-check`}`;
+  box.classList.add(`is-visible`);
+  setTimeout(() => {
+    box.classList.remove(`is-visible`);
+  }, 3400);
+}
+
+function renderSidebar() {
+  const nav = document.getElementById(`sidebar-nav`);
+  if (!nav) return;
+  const groups = [
+    { label: `Học phần 1: Kiến thức chung (2 tiết)`, indices: [0, 1] },
+    { label: `Học phần 2: Vai trò & Kế hoạch (2 tiết)`, indices: [2, 3] },
+    { label: `Học phần 3: Luật & Trọng tài 3×3 (3 tiết)`, indices: [4, 5, 6] },
+    { label: `Đánh giá tổng kết`, indices: [7] }
+  ];
+
+  nav.innerHTML = groups.map(group => `
+    <div>
+      <div class="nav-group-label">${group.label}</div>
+      <div class="nav-group-list">
+        ${group.indices.map(idx => {
+          const item = CURRICULUM[idx];
+          const isActive = idx === state.currentIndex;
+          const isDone = state.completedLessons.includes(item.id);
+          return `
+            <button type="button" onclick="selectLesson(${idx})" class="nav-item ${isActive ? `is-active` : ``}">
+              <span class="nav-item-left">
+                <i class="ti ${item.icon}"></i>
+                <span class="nav-item-text">${item.shortTitle}</span>
+              </span>
+              ${isDone
+                ? `<i class="ti ti-circle-check nav-badge-done"></i>`
+                : `<span class="nav-badge-todo">0%</span>`
+              }
+            </button>
+          `;
+        }).join(``)}
+      </div>
+    </div>
+  `).join(``);
+
+  const dotsContainer = document.getElementById(`step-dots`);
+  if (dotsContainer) {
+    dotsContainer.innerHTML = CURRICULUM.map((item, idx) => {
+      const isDone = state.completedLessons.includes(item.id);
+      const isActive = idx === state.currentIndex;
+      return `<button type="button" onclick="selectLesson(${idx})" title="${item.shortTitle}" aria-label="${item.shortTitle}" class="step-dot ${isActive ? `is-active` : (isDone ? `is-done` : ``)}"></button>`;
+    }).join(``);
+  }
+}
+
+function selectLesson(idx) {
+  if (idx < 0 || idx >= CURRICULUM.length) return;
+  state.currentIndex = idx;
+  renderSidebar();
+  renderLesson(idx);
+  updateFooterNavButton();
+  persistAppState();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+  const sidebar = document.getElementById(`sidebar`);
+  if (sidebar && sidebar.classList.contains(`is-open`)) {
+    toggleSidebar();
+  }
+}
+
+function navigateLesson(delta) {
+  const currentItem = CURRICULUM[state.currentIndex];
+  if (delta > 0 && currentItem.id !== `quiz` && !state.completedLessons.includes(currentItem.id)) {
+    markLessonComplete(currentItem.id, true);
+  }
+  const newIdx = state.currentIndex + delta;
+  if (newIdx >= 0 && newIdx < CURRICULUM.length) {
+    selectLesson(newIdx);
+  }
+}
+
+/* Requirement (3): Next button becomes "Hoàn thành" on the final lesson */
+function updateFooterNavButton() {
+  const prevBtn = document.getElementById(`prev-btn`);
+  const nextBtn = document.getElementById(`next-btn`);
+  const labelEl = document.getElementById(`next-btn-label`);
+  const iconEl = document.getElementById(`next-btn-icon`);
+
+  if (prevBtn) prevBtn.disabled = (state.currentIndex === 0);
+  if (!nextBtn || !labelEl || !iconEl) return;
+
+  const isLastLesson = state.currentIndex === CURRICULUM.length - 1;
+  nextBtn.disabled = false;
+
+  if (isLastLesson) {
+    nextBtn.className = `btn btn-success`;
+    labelEl.textContent = `Hoàn thành`;
+    iconEl.className = `ti ti-circle-check`;
+  } else {
+    nextBtn.className = `btn btn-primary`;
+    labelEl.textContent = `Tiếp theo`;
+    iconEl.className = `ti ti-arrow-right`;
+  }
+}
+
+function handleNextOrComplete() {
+  const isLastLesson = state.currentIndex === CURRICULUM.length - 1;
+  if (!isLastLesson) {
+    navigateLesson(1);
+    return;
+  }
+
+  /* On the final lesson ("Hoàn thành" button clicked) */
+  if (!state.quizSubmitted) {
+    const errEl = document.getElementById(`quiz-validation-error`);
+    if (errEl) {
+      errEl.textContent = `Vui lòng hoàn thành 10 câu hỏi trắc nghiệm và bấm "Nộp bài" trước khi kết thúc bài học.`;
+      errEl.classList.remove(`hidden`);
+      errEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+    showToast(`Hãy bấm "Nộp bài" bài kiểm tra để hoàn thành khoá học!`, `ti-alert-triangle`);
+    return;
+  }
+
+  CURRICULUM.forEach(item => {
+    if (!state.completedLessons.includes(item.id)) {
+      state.completedLessons.push(item.id);
+    }
+  });
+  updateProgressUI();
+  renderSidebar();
+  updateHeaderButton();
+  persistAppState();
+  SCORM.setProgress(100, state.quizScore);
+
+  const certEl = document.getElementById(`result-certificate`);
+  if (certEl) certEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+  showToast(`Chúc mừng! Bạn đã hoàn thành toàn bộ bài giảng GDTC 12 – Bóng rổ (100%).`, `ti-award`);
+}
+
+function toggleCurrentLessonComplete() {
+  const id = CURRICULUM[state.currentIndex].id;
+  if (state.completedLessons.includes(id)) {
+    state.completedLessons = state.completedLessons.filter(x => x !== id);
+    showToast(`Đã bỏ đánh dấu hoàn thành tiết học.`, `ti-info-circle`);
+  } else {
+    state.completedLessons.push(id);
+    showToast(`Đã ghi nhận hoàn thành tiết học!`, `ti-circle-check`);
+  }
+  updateProgressUI();
+  renderSidebar();
+  updateHeaderButton();
+  persistAppState();
+}
+
+function markLessonComplete(id, silent) {
+  if (!state.completedLessons.includes(id)) {
+    state.completedLessons.push(id);
+    updateProgressUI();
+    renderSidebar();
+    updateHeaderButton();
+    persistAppState();
+    if (!silent) showToast(`Đã hoàn thành nội dung!`, `ti-circle-check`);
+  }
+}
+
+function updateProgressUI() {
+  const total = CURRICULUM.length;
+  const done = state.completedLessons.length;
+  const pct = Math.round((done / total) * 100);
+  const pctEl = document.getElementById(`overall-progress-text`);
+  const barEl = document.getElementById(`overall-progress-bar`);
+  const countEl = document.getElementById(`completed-count-text`);
+  const roleEl = document.getElementById(`progress-bar-role`);
+  if (pctEl) pctEl.textContent = `${pct}%`;
+  if (barEl) barEl.style.width = `${pct}%`;
+  if (countEl) countEl.textContent = `${done}/${total} mục`;
+  if (roleEl) roleEl.setAttribute(`aria-valuenow`, String(pct));
+}
+
+function updateHeaderButton() {
+  const btn = document.getElementById(`mark-complete-btn`);
+  if (!btn) return;
+  const id = CURRICULUM[state.currentIndex].id;
+  const isDone = state.completedLessons.includes(id);
+  if (isDone) {
+    btn.className = `btn btn-done`;
+    btn.innerHTML = `<i class="ti ti-circle-check"></i><span class="btn-label-hide-sm">Đã hoàn thành</span>`;
+  } else {
+    btn.className = `btn btn-ghost`;
+    btn.innerHTML = `<i class="ti ti-circle"></i><span class="btn-label-hide-sm">Đánh dấu hoàn thành</span>`;
+  }
+}
+
+function openResetModal() {
+  const modal = document.getElementById(`reset-modal`);
+  if (modal) modal.classList.add(`is-open`);
+}
+
+function closeResetModal() {
+  const modal = document.getElementById(`reset-modal`);
+  if (modal) modal.classList.remove(`is-open`);
+}
+
+function confirmResetProgress() {
+  state.completedLessons = [];
+  state.quizSubmitted = false;
+  state.userAnswers = {};
+  state.quizScore = null;
+  state.quizCompletedAt = ``;
+  state.quizCode = ``;
+  lastDownloadedFilename = ``;
+  showDriveGuide = false;
+  closeResetModal();
+  updateProgressUI();
+  selectLesson(0);
+  persistAppState();
+  showToast(`Đã đặt lại toàn bộ tiến độ bài giảng.`, `ti-rotate-2`);
+}
+
+function escapeHTML(str) {
+  return String(str || ``)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+
+/* ==========================================================================
+   5. LESSON RENDERERS
+   ========================================================================== */
+function renderLesson(idx) {
+  const item = CURRICULUM[idx];
+  const breadcrumb = document.getElementById(`breadcrumb-module`);
+  const titleEl = document.getElementById(`current-lesson-title`);
+  if (breadcrumb) breadcrumb.textContent = `${item.module} • Thời lượng: ${item.duration}`;
+  if (titleEl) titleEl.textContent = item.title;
+  updateHeaderButton();
+  updateFooterNavButton();
+
+  const container = document.getElementById(`lesson-container`);
+  if (!container) return;
+
+  switch (item.id) {
+    case `hp1-t1`: container.innerHTML = getLesson1HTML(); break;
+    case `hp1-t2`: container.innerHTML = getLesson2HTML(); calculateNutrition(); break;
+    case `hp2-t1`: container.innerHTML = getLesson3HTML(); break;
+    case `hp2-t2`: container.innerHTML = getLesson4HTML(); initWorkoutPlanner(); break;
+    case `hp3-t1`: container.innerHTML = getLesson5HTML(); break;
+    case `hp3-t2`: container.innerHTML = getLesson6HTML(); break;
+    case `hp3-t3`: container.innerHTML = getLesson7HTML(); break;
+    case `quiz`: container.innerHTML = getQuizHTML(); break;
+  }
+}
+
+/* -------------------- TIẾT 1 -------------------- */
+function getLesson1HTML() {
+  return `
+    <section class="hero-banner">
+      <span class="chip" data-status="info"><i class="ti ti-target"></i> Mục tiêu yêu cầu cần đạt</span>
+      <h3 class="hero-title">Sử dụng các yếu tố tự nhiên để rèn luyện sức khoẻ và phát triển thể chất</h3>
+      <p class="lede">Hiểu được tác động tích cực của môi trường không khí, nước, ánh sáng mặt trời và địa hình tự nhiên; biết vận dụng hợp lí và hướng dẫn người thân tập luyện an toàn, hiệu quả.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">1.1</span>
+          <h4 class="section-heading">Sử dụng các yếu tố tự nhiên để rèn luyện sức khoẻ</h4>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="status-card" data-status="ok">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h5 class="sub-heading" style="margin:0;">Môi trường không khí</h5>
+            <span class="chip"><i class="ti ti-wind"></i> Thoáng khí</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Ưu tiên tập ngoài trời nơi nhiều cây xanh, công viên, ven hồ thoáng khí.</li>
+            <li><strong>Lợi ích:</strong> Giảm căng thẳng, hạ huyết áp, cải thiện chức năng hô hấp và tăng cường miễn dịch.</li>
+            <li>Nếu tập trong nhà: Mở cửa sổ thông thoáng, đón ánh sáng tự nhiên.</li>
+          </ul>
+        </article>
+
+        <article class="status-card" data-status="info">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h5 class="sub-heading" style="margin:0;">Yếu tố nước</h5>
+            <span class="chip" data-status="info"><i class="ti ti-droplet"></i> Thuỷ trị liệu</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Giảm áp lực lên hệ xương khớp, giảm căng thẳng tim mạch nhờ lực nổi.</li>
+            <li><strong>An toàn:</strong> Khởi động kĩ, tăng dần cường độ, trang bị kĩ năng phòng chống đuối nước (phao, kính bơi).</li>
+            <li>Có thể dùng thuỷ trị liệu nước khoáng ấm để phục hồi cơ sau tập nặng.</li>
+          </ul>
+        </article>
+
+        <article class="status-card" data-status="warn">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <h5 class="sub-heading" style="margin:0;">Yếu tố ánh sáng mặt trời</h5>
+            <span class="chip" data-status="warn"><i class="ti ti-sun"></i> 5–40 phút</span>
+          </div>
+          <ul class="bullet-list">
+            <li>Tổng hợp <strong>Vitamin D</strong>, sản sinh <strong>Serotonin</strong> giúp ổn định tâm trạng, điều hoà huyết áp.</li>
+            <li><strong>Thời lượng vàng:</strong> Ban đầu <strong>5 – 10 phút</strong>, tăng dần nhưng <strong>không quá 30 – 40 phút</strong> liên tục.</li>
+            <li>Che chắn (mũ, kem chống nắng) khi nắng gắt và bù đủ nước trước – trong – sau tập.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">1.2</span>
+          <h4 class="section-heading">Sử dụng yếu tố tự nhiên để phát triển thể lực</h4>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="status-card" data-status="info">
+          <h5 class="sub-heading"><i class="ti ti-swimming"></i> Tập luyện trong môi trường nước</h5>
+          <p class="muted-note" style="margin-top:0;">
+            Lực cản của nước lớn hơn không khí nhiều lần, buộc cơ bắp hoạt động liên tục với cường độ cao, giúp <strong>tăng sức mạnh cơ bắp</strong> và <strong>sức bền tim mạch</strong> vượt trội.
+          </p>
+          <div class="callout-panel">
+            <strong>Bài tập áp dụng:</strong> Đi, chạy, bật nhảy dưới nước, bơi lội, trò chơi vận động dưới nước.
+          </div>
+        </article>
+
+        <article class="status-card" data-status="warn">
+          <h5 class="sub-heading"><i class="ti ti-mountain"></i> Tập luyện trên địa hình tự nhiên</h5>
+          <ul class="bullet-list">
+            <li><strong>Chạy lên dốc:</strong> Tăng sức mạnh chân và sức bền tim mạch.</li>
+            <li><strong>Chạy xuống dốc:</strong> Phát triển sức nhanh, khả năng phối hợp vận động và độ vững hệ xương khớp.</li>
+            <li><strong>Chạy, bật nhảy trên cát &amp; đi bộ đường dài:</strong> Phát triển thể lực toàn diện (lưu ý khởi động kĩ tránh chấn thương cổ chân).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  `;
+}
+
+/* -------------------- TIẾT 2 -------------------- */
+function getLesson2HTML() {
+  const ni = state.nutritionInputs;
+  return `
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">2.1</span>
+          <h4 class="section-heading">Các nhóm chất dinh dưỡng thiết yếu &amp; Tỉ lệ năng lượng</h4>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="status-card" data-status="warn">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h5 class="sub-heading" style="margin:0;">Chất bột đường</h5>
+            <span class="chip" data-status="warn">45–65%</span>
+          </div>
+          <div class="kpi-unit" style="margin-bottom:var(--space-sm);">4 kcal / 1 gam</div>
+          <p class="muted-note" style="margin:0;">Nguồn năng lượng chính. Ưu tiên <strong>Carbohydrate phức hợp</strong> (ngũ cốc, khoai, ngô); hạn chế đường đơn (&lt;10%). Bổ sung thêm <strong>25–30g chất xơ/ngày</strong>.</p>
+        </article>
+
+        <article class="status-card" data-status="alert">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h5 class="sub-heading" style="margin:0;">Chất đạm (Protein)</h5>
+            <span class="chip" data-status="alert">10–35%</span>
+          </div>
+          <div class="kpi-unit" style="margin-bottom:var(--space-sm);">4 kcal / 1 gam • 1,2–1,8g/kg</div>
+          <p class="muted-note" style="margin:0;">Xây dựng và phục hồi mô cơ sau tập luyện. Kết hợp hài hoà đạm động vật (thịt, cá, trứng, sữa) và thực vật (các loại đậu, rau xanh đậm).</p>
+        </article>
+
+        <article class="status-card" data-status="info">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h5 class="sub-heading" style="margin:0;">Chất béo (Lipid)</h5>
+            <span class="chip" data-status="info">20–35%</span>
+          </div>
+          <div class="kpi-unit" style="margin-bottom:var(--space-sm);">9 kcal / 1 gam • 1–1,5g/kg</div>
+          <p class="muted-note" style="margin:0;">Nguồn năng lượng dự trữ khi vận động kéo dài. Ưu tiên chất béo không bão hoà (quả bơ, dầu ôliu, cá, hạt), tránh chất béo chuyển hoá (đồ chiên rán).</p>
+        </article>
+
+        <article class="status-card" data-status="ok">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h5 class="sub-heading" style="margin:0;">Vitamin &amp; Khoáng chất</h5>
+            <span class="chip">Vi chất</span>
+          </div>
+          <div class="kpi-unit" style="margin-bottom:var(--space-sm);">Điều hoà trao đổi chất</div>
+          <p class="muted-note" style="margin:0;">Vitamin tan trong dầu (A, D, E, K) và tan trong nước (B, C) cùng khoáng chất đa/vi lượng giúp tăng miễn dịch, chắc xương. Không lạm dụng quá liều.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <span class="chip" data-status="info"><i class="ti ti-sparkles"></i> Thực hành tương tác</span>
+          <h4 class="section-heading" style="margin-top:var(--space-xs);">Công cụ tính chỉ số BMR, TEE &amp; Phân bổ dinh dưỡng hằng ngày</h4>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="fillSampleStudent()">
+          <i class="ti ti-sparkles"></i> Dữ liệu mẫu SGK (Nam 17t, 52kg, 162cm)
+        </button>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-form-box">
+          <div class="calc-row-2">
+            <div class="field-group">
+              <label for="calc-gender" class="field-label">Giới tính</label>
+              <select id="calc-gender" class="field-select" onchange="calculateNutrition()">
+                <option value="male" ${ni.gender === `male` ? `selected` : ``}>Nam</option>
+                <option value="female" ${ni.gender === `female` ? `selected` : ``}>Nữ</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="calc-age" class="field-label">Tuổi (năm)</label>
+              <input type="number" id="calc-age" class="field-input" value="${ni.age}" min="10" max="80" oninput="calculateNutrition()">
+            </div>
+          </div>
+
+          <div class="calc-row-2">
+            <div class="field-group">
+              <label for="calc-weight" class="field-label">Cân nặng (kg)</label>
+              <input type="number" id="calc-weight" class="field-input" value="${ni.weight}" min="25" max="150" oninput="calculateNutrition()">
+            </div>
+            <div class="field-group">
+              <label for="calc-height" class="field-label">Chiều cao (cm)</label>
+              <input type="number" id="calc-height" class="field-input" value="${ni.height}" min="100" max="220" oninput="calculateNutrition()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-activity" class="field-label">Mức độ hoạt động thể lực</label>
+            <select id="calc-activity" class="field-select" onchange="calculateNutrition()">
+              <option value="1.2" ${ni.activity === `1.2` ? `selected` : ``}>1.2 – Thụ động (Ít vận động, ngồi nhiều)</option>
+              <option value="1.375" ${ni.activity === `1.375` ? `selected` : ``}>1.375 – Nhẹ (Đi học, vận động nhẹ nhàng)</option>
+              <option value="1.55" ${ni.activity === `1.55` ? `selected` : ``}>1.55 – Trung bình (Tập thể thao 3–5 buổi/tuần)</option>
+              <option value="1.725" ${ni.activity === `1.725` ? `selected` : ``}>1.725 – Năng động (Tập bóng rổ cường độ cao)</option>
+              <option value="1.9" ${ni.activity === `1.9` ? `selected` : ``}>1.9 – Rất tích cực (VĐV chuẩn bị thi đấu)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="kpi-pair">
+            <div class="kpi-tile">
+              <div class="kpi-label">Chuyển hoá cơ bản (BMR)</div>
+              <div id="res-bmr" class="kpi-value">1465.9</div>
+              <div class="kpi-unit">kcal / ngày</div>
+            </div>
+            <div class="kpi-tile" data-status="ok">
+              <div class="kpi-label">Tổng năng lượng (TEE)</div>
+              <div id="res-tee" class="kpi-value">2015.7</div>
+              <div class="kpi-unit">kcal / ngày (BMR × Hệ số)</div>
+            </div>
+          </div>
+
+          <div class="status-card" data-status="info">
+            <div class="field-label">Phân bổ khẩu phần chuẩn (60% Bột đường – 25% Béo – 15% Đạm)</div>
+            <div class="macro-bar" aria-label="Biểu đồ tỉ lệ dinh dưỡng 60-25-15">
+              <div class="macro-seg-carb" title="Chất bột đường 60%"></div>
+              <div class="macro-seg-fat" title="Chất béo 25%"></div>
+              <div class="macro-seg-pro" title="Chất đạm 15%"></div>
+            </div>
+            <div class="macro-grid">
+              <div class="macro-card">
+                <div class="kpi-label">Bột đường (60%)</div>
+                <div id="res-carb-g" class="sub-heading" style="margin:2px 0;">302.4 g</div>
+                <div id="res-carb-kcal" class="kpi-unit">1209.4 kcal</div>
+              </div>
+              <div class="macro-card">
+                <div class="kpi-label">Chất béo (25%)</div>
+                <div id="res-fat-g" class="sub-heading" style="margin:2px 0;">56.0 g</div>
+                <div id="res-fat-kcal" class="kpi-unit">503.9 kcal</div>
+              </div>
+              <div class="macro-card">
+                <div class="kpi-label">Chất đạm (15%)</div>
+                <div id="res-pro-g" class="sub-heading" style="margin:2px 0;">75.6 g</div>
+                <div id="res-pro-kcal" class="kpi-unit">302.4 kcal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">2.2</span>
+          <h4 class="section-heading">Nguyên tắc sử dụng dinh dưỡng &amp; bù nước trong tập luyện thể thao</h4>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="status-card" data-status="warn">
+          <h5 class="sub-heading">Trước khi tập luyện</h5>
+          <p class="muted-note" style="margin:0;">Bổ sung đầy đủ <strong>chất bột đường</strong> để dự trữ glycogen cung cấp năng lượng; uống nước trước buổi tập 30–60 phút để tránh mất nước sớm.</p>
+        </article>
+        <article class="status-card" data-status="info">
+          <h5 class="sub-heading">Trong khi tập luyện / thi đấu</h5>
+          <p class="muted-note" style="margin:0;">Uống từng ngụm nước nhỏ đều đặn bất cứ khi nào nghỉ giải lao để bù lượng mồ hôi thoát ra, duy trì sự tỉnh táo và thành tích vận động.</p>
+        </article>
+        <article class="status-card" data-status="ok">
+          <h5 class="sub-heading">Sau khi tập luyện</h5>
+          <p class="muted-note" style="margin:0;">Bổ sung ngay nước, <strong>chất bột đường</strong> (phục hồi năng lượng) và <strong>chất đạm</strong> (tái tạo, sửa chữa và phát triển sợi cơ bắp).</p>
+        </article>
+      </div>
+    </section>
+  `;
+}
+
+function fillSampleStudent() {
+  const gEl = document.getElementById(`calc-gender`);
+  const aEl = document.getElementById(`calc-age`);
+  const wEl = document.getElementById(`calc-weight`);
+  const hEl = document.getElementById(`calc-height`);
+  const actEl = document.getElementById(`calc-activity`);
+  if (gEl) gEl.value = `male`;
+  if (aEl) aEl.value = 17;
+  if (wEl) wEl.value = 52;
+  if (hEl) hEl.value = 162;
+  if (actEl) actEl.value = `1.375`;
+  calculateNutrition();
+  showToast(`Đã nạp thông số ví dụ SGK (Nam 17 tuổi, 52kg, 162cm).`, `ti-circle-check`);
+}
+
+function calculateNutrition() {
+  const gEl = document.getElementById(`calc-gender`);
+  const aEl = document.getElementById(`calc-age`);
+  const wEl = document.getElementById(`calc-weight`);
+  const hEl = document.getElementById(`calc-height`);
+  const actEl = document.getElementById(`calc-activity`);
+
+  const gender = gEl ? gEl.value : `male`;
+  const age = parseFloat(aEl ? aEl.value : 17) || 17;
+  const weight = parseFloat(wEl ? wEl.value : 52) || 52;
+  const height = parseFloat(hEl ? hEl.value : 162) || 162;
+  const activity = parseFloat(actEl ? actEl.value : 1.375) || 1.375;
+
+  state.nutritionInputs = { gender, age, weight, height, activity: String(activity) };
+
+  let bmr = 0;
+  if (gender === `male`) {
+    bmr = (13.397 * weight) + (4.799 * height) - (5.677 * age) + 88.362;
+  } else {
+    bmr = (9.247 * weight) + (3.098 * height) - (4.330 * age) + 447.593;
+  }
+  const tee = bmr * activity;
+  const carbKcal = tee * 0.60;
+  const fatKcal = tee * 0.25;
+  const proKcal = tee * 0.15;
+
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  setTxt(`res-bmr`, bmr.toFixed(1));
+  setTxt(`res-tee`, tee.toFixed(1));
+  setTxt(`res-carb-kcal`, `${carbKcal.toFixed(1)} kcal`);
+  setTxt(`res-carb-g`, `${(carbKcal / 4).toFixed(1)} g`);
+  setTxt(`res-fat-kcal`, `${fatKcal.toFixed(1)} kcal`);
+  setTxt(`res-fat-g`, `${(fatKcal / 9).toFixed(1)} g`);
+  setTxt(`res-pro-kcal`, `${proKcal.toFixed(1)} kcal`);
+  setTxt(`res-pro-g`, `${(proKcal / 4).toFixed(1)} g`);
+
+  persistAppState();
+}
+
+/* -------------------- TIẾT 3 -------------------- */
+function getLesson3HTML() {
+  const healthRoles = [
+    { icon: `ti-heartbeat`, status: `alert`, title: `Tăng cường sức khoẻ tim mạch`, desc: `Các pha bứt tốc, di chuyển cường độ cao giúp tim bơm máu, oxygen và dưỡng chất hiệu quả; phòng ngừa cao huyết áp, xơ vữa động mạch.` },
+    { icon: `ti-barbell`, status: `warn`, title: `Tăng cường sức mạnh cơ bắp`, desc: `Huy động toàn bộ các nhóm cơ tay, vai, lưng, bụng, chân khi dẫn bóng, bật nhảy, ném rổ; tăng độ bền vững hệ vận động.` },
+    { icon: `ti-run`, status: `info`, title: `Cải thiện vóc dáng cân đối`, desc: `Tiêu hao lượng lớn calo trong quá trình tập luyện và thi đấu, giúp kiểm soát cân nặng, phát triển chiều cao và hình thể hài hoà.` },
+    { icon: `ti-arrows-left-right`, status: `indigo`, title: `Cải thiện khả năng phối hợp`, desc: `Rèn luyện sự khéo léo, phản xạ nhanh nhạy và phối hợp nhịp nhàng giữa mắt – tay – chân khi xử lí tình huống trên sân.` },
+    { icon: `ti-mood-smile`, status: `ok`, title: `Giảm căng thẳng, mệt mỏi`, desc: `Kích thích não tiết hormone Endorphin, Dopamine, Serotonin tạo cảm giác hưng phấn, sảng khoái sau giờ học căng thẳng.` },
+    { icon: `ti-shield-check`, status: `ok`, title: `Phòng chống bệnh tật`, desc: `Nâng cao trình độ thể lực tổng quát, tăng sức đề kháng và hiệu quả hoạt động của hệ miễn dịch tự nhiên.` }
+  ];
+
+  const socialRoles = [
+    { icon: `ti-affiliate`, title: `Thúc đẩy giao lưu, hợp tác`, desc: `Tạo cầu nối gắn kết giữa học sinh, các lớp, nhà trường và cộng đồng; tăng cường tình hữu nghị thông qua các giải đấu.` },
+    { icon: `ti-users`, title: `Nâng cao đời sống văn hoá, tinh thần`, desc: `Lan toả lối sống năng động, lành mạnh, nâng cao nhận thức về chăm sóc sức khoẻ trong quần chúng nhân dân.` },
+    { icon: `ti-chart-line`, title: `Thúc đẩy phát triển kinh tế – du lịch`, desc: `Phát triển ngành công nghiệp thể thao (sân bãi, dụng cụ, trang phục, truyền thông) và thu hút du lịch qua các giải đấu lớn.` },
+    { icon: `ti-school`, title: `Vai trò giáo dục nhân cách`, desc: `Rèn luyện ý chí vượt khó, lòng dũng cảm, tinh thần tập thể, tính kỉ luật và sự kiên trì cho thế hệ trẻ.` }
+  ];
+
+  return `
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">1</span>
+          <div>
+            <h4 class="section-heading">Vai trò, ảnh hưởng của môn Bóng rổ đối với sức khoẻ</h4>
+            <p class="lede" style="margin-top:2px;">6 lợi ích toàn diện về thể chất và tinh thần cho người tập luyện</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        ${healthRoles.map(r => `
+          <article class="status-card" data-status="${r.status}">
+            <h5 class="sub-heading"><i class="ti ${r.icon}"></i> ${r.title}</h5>
+            <p class="muted-note" style="margin:0;">${r.desc}</p>
+          </article>
+        `).join(``)}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num">2</span>
+          <div>
+            <h4 class="section-heading">Vai trò, ảnh hưởng của môn Bóng rổ đối với xã hội</h4>
+            <p class="lede" style="margin-top:2px;">Giá trị cộng đồng, văn hoá, kinh tế và giáo dục</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        ${socialRoles.map(s => `
+          <article class="status-card" data-status="info">
+            <h5 class="sub-heading"><i class="ti ${s.icon}"></i> ${s.title}</h5>
+            <p class="muted-note" style="margin:0;">${s.desc}</p>
+          </article>
+        `).join(``)}
+      </div>
+    </section>
+  `;
+}
+
+/* -------------------- TIẾT 4 -------------------- */
+function getLesson4HTML() {
+  const steps = [
+    { step: `Bước 1`, title: `Xác định mục đích`, desc: `Rèn luyện sức khoẻ, phát triển chiều cao, nâng cao kĩ thuật cá nhân hay chuẩn bị thi đấu.` },
+    { step: `Bước 2`, title: `Xác định thời gian`, desc: `Lên lịch cụ thể theo tháng, tuần, số buổi/tuần và khung giờ mỗi buổi để duy trì đều đặn.` },
+    { step: `Bước 3`, title: `Xây dựng mục tiêu`, desc: `Đặt chỉ tiêu rõ ràng, vừa sức và phù hợp với điều kiện sân bãi, dụng cụ thực tế.` },
+    { step: `Bước 4`, title: `Dự kiến nội dung & biện pháp`, desc: `Chọn bài tập kĩ thuật, chiến thuật, thể lực và hình thức tập (cá nhân, cặp đôi, nhóm).` },
+    { step: `Bước 5`, title: `Đánh giá kết quả tập luyện`, desc: `Định kì kiểm tra mức độ tiến bộ so với kế hoạch ban đầu để kịp thời điều chỉnh.` }
+  ];
+
+  const studentDisplay = formatStudentDisplay();
+
+  return `
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num"><i class="ti ti-calendar-check"></i></span>
+          <h4 class="section-heading">Quy trình 5 bước lập kế hoạch tập luyện môn Bóng rổ</h4>
+        </div>
+      </div>
+
+      <div class="five-step-grid">
+        ${steps.map(st => `
+          <article class="status-card" data-status="info">
+            <span class="chip" data-status="info" style="margin-bottom:var(--space-sm);">${st.step}</span>
+            <h5 class="sub-heading">${st.title}</h5>
+            <p class="muted-note" style="margin:0;">${st.desc}</p>
+          </article>
+        `).join(``)}
+      </div>
+    </section>
+
+    <section id="printable-plan" class="card">
+      <div class="section-header">
+        <div>
+          <span class="chip" data-status="info">Phiếu thực hành cá nhân / nhóm</span>
+          <h4 class="section-heading" style="margin-top:var(--space-xs);">Kế hoạch luyện tập môn Bóng rổ (01 tuần)</h4>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <button type="button" class="btn btn-success" onclick="saveWorkoutPlan()">
+            <i class="ti ti-device-floppy"></i> Lưu phiếu
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="window.print()">
+            <i class="ti ti-printer"></i> In / Xuất PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-bottom:var(--space-md);">
+        <div class="field-group">
+          <label for="plan-student" class="field-label">Họ tên học sinh / Lớp</label>
+          <input id="plan-student" type="text" class="field-input" value="${escapeHTML(studentDisplay)}" placeholder="VD: Nguyễn Văn An – Lớp 12A1" readonly>
+        </div>
+        <div class="field-group">
+          <label for="plan-purpose" class="field-label">Mục đích tập luyện</label>
+          <input id="plan-purpose" type="text" class="field-input" value="${escapeHTML(state.planMeta.purpose)}" oninput="updatePlanMeta('purpose', this.value)">
+        </div>
+        <div class="field-group">
+          <label for="plan-time" class="field-label">Thời gian thực hiện</label>
+          <input id="plan-time" type="text" class="field-input" value="${escapeHTML(state.planMeta.time)}" oninput="updatePlanMeta('time', this.value)">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="vitals-table">
+          <thead>
+            <tr>
+              <th style="width:110px;">Buổi / Thứ</th>
+              <th>Nội dung tập luyện</th>
+              <th style="width:110px;">Thời lượng</th>
+              <th>Tổ chức luyện tập</th>
+              <th>Tự đánh giá kết quả</th>
+              <th style="width:56px;">Xoá</th>
+            </tr>
+          </thead>
+          <tbody id="plan-rows"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:var(--space-md);">
+        <button type="button" class="btn btn-ghost" onclick="addPlanRow()">
+          <i class="ti ti-plus"></i> Thêm buổi tập mới
+        </button>
+      </div>
+    </section>
+  `;
+}
+
+function updatePlanMeta(key, val) {
+  state.planMeta[key] = val;
+  persistAppState();
+}
+
+function initWorkoutPlanner() {
+  renderPlanRows();
+}
+
+function renderPlanRows() {
+  const tbody = document.getElementById(`plan-rows`);
+  if (!tbody) return;
+  tbody.innerHTML = state.planData.map((r, i) => `
+    <tr>
+      <td><input type="text" class="table-input" aria-label="Buổi tập dòng ${i + 1}" value="${escapeHTML(r.day)}" onchange="updatePlanCell(${i}, 'day', this.value)"></td>
+      <td><input type="text" class="table-input" aria-label="Nội dung tập dòng ${i + 1}" value="${escapeHTML(r.content)}" onchange="updatePlanCell(${i}, 'content', this.value)"></td>
+      <td><input type="text" class="table-input" aria-label="Thời lượng dòng ${i + 1}" value="${escapeHTML(r.duration)}" onchange="updatePlanCell(${i}, 'duration', this.value)"></td>
+      <td><input type="text" class="table-input" aria-label="Tổ chức dòng ${i + 1}" value="${escapeHTML(r.method)}" onchange="updatePlanCell(${i}, 'method', this.value)"></td>
+      <td><input type="text" class="table-input" aria-label="Đánh giá dòng ${i + 1}" value="${escapeHTML(r.eval)}" onchange="updatePlanCell(${i}, 'eval', this.value)"></td>
+      <td>
+        <button type="button" class="btn btn-ghost" style="min-height:40px; padding:var(--space-xs);" onclick="removePlanRow(${i})" aria-label="Xoá buổi tập ${i + 1}">
+          <i class="ti ti-trash"></i>
+        </button>
+      </td>
+    </tr>
+  `).join(``);
+}
+
+function updatePlanCell(idx, field, value) {
+  if (!state.planData[idx]) return;
+  state.planData[idx][field] = value;
+  persistAppState();
+}
+
+function addPlanRow() {
+  state.planData.push({
+    day: `Chủ nhật`,
+    content: `Chạy bền & Trò chơi vận động với bóng rổ`,
+    duration: `60 phút`,
+    method: `Nhóm bạn cùng lớp`,
+    eval: `Chưa đánh giá`
+  });
+  renderPlanRows();
+  persistAppState();
+}
+
+function removePlanRow(idx) {
+  if (state.planData.length <= 1) {
+    showToast(`Cần giữ ít nhất 1 buổi tập trong phiếu.`, `ti-info-circle`);
+    return;
+  }
+  state.planData.splice(idx, 1);
+  renderPlanRows();
+  persistAppState();
+}
+
+function saveWorkoutPlan() {
+  persistAppState();
+  showToast(`Đã lưu kế hoạch tập luyện vào hồ sơ học tập!`, `ti-circle-check`);
+}
+
+/* -------------------- TIẾT 5 -------------------- */
+function getLesson5HTML() {
+  const z = COURT_ZONES[state.activeCourtZone] || COURT_ZONES.dimensions;
+  return `
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <span class="chip" data-status="info">Mô hình trực quan tương tác</span>
+          <h4 class="section-heading" style="margin-top:var(--space-xs);">Sơ đồ sân thi đấu Bóng rổ 3×3 tiêu chuẩn (FIBA)</h4>
+        </div>
+        <span class="muted-note">Nhấn vào từng khu vực trên sân hoặc nút chọn để xem luật</span>
+      </div>
+
+      <div class="court-layout">
+        <div class="court-canvas-box">
+          <svg viewBox="0 0 600 460" class="court-svg" role="img" aria-label="Sơ đồ sân bóng rổ 3x3 FIBA">
+            <rect x="0" y="0" width="600" height="460" fill="var(--court-apron)" onclick="selectCourtZone('dimensions')" class="court-clickable"/>
+            <rect x="45" y="45" width="510" height="374" fill="var(--court-floor)" stroke="var(--court-line)" stroke-width="4" onclick="selectCourtZone('dimensions')" class="court-clickable"/>
+            <path d="M 95 45 L 95 160 A 205 205 0 0 0 505 160 L 505 45 Z" fill="var(--court-two-pt)" stroke="var(--court-line)" stroke-width="4" onclick="selectCourtZone('arc2pt')" class="court-clickable"/>
+            <rect x="225" y="45" width="150" height="190" fill="var(--court-key)" stroke="var(--court-line)" stroke-width="3" onclick="selectCourtZone('zone1pt')" class="court-clickable"/>
+            <line x1="215" y1="235" x2="385" y2="235" stroke="var(--court-line)" stroke-width="6" onclick="selectCourtZone('freethrow')" class="court-clickable"/>
+            <circle cx="300" cy="235" r="55" fill="none" stroke="var(--court-line)" stroke-width="2" stroke-dasharray="6,6" onclick="selectCourtZone('freethrow')" class="court-clickable"/>
+            <path d="M 262 82 A 38 38 0 0 0 338 82" fill="var(--court-nocharge)" stroke="var(--court-line)" stroke-width="3" onclick="selectCourtZone('nocharge')" class="court-clickable"/>
+            <line x1="265" y1="65" x2="335" y2="65" stroke="var(--court-line)" stroke-width="5"/>
+            <circle cx="300" cy="82" r="10" fill="none" stroke="var(--court-rim)" stroke-width="3"/>
+            <rect x="190" y="426" width="220" height="28" rx="6" fill="var(--primary)" onclick="selectCourtZone('subzone')" class="court-clickable"/>
+            <text x="300" y="444" fill="var(--court-line)" font-size="11" font-weight="bold" text-anchor="middle" pointer-events="none">KHU VỰC THAY NGƯỜI &amp; BÀN THƯ KÍ</text>
+            <text x="300" y="28" fill="var(--court-line)" font-size="12" font-weight="bold" text-anchor="middle" pointer-events="none">RỘNG 15,0 m (Biên cuối sân phía cột rổ)</text>
+            <text x="24" y="232" fill="var(--court-line)" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 24 232)" pointer-events="none">DÀI 11,0 m</text>
+            <text x="300" y="150" fill="var(--court-line)" font-size="13" font-weight="bold" text-anchor="middle" pointer-events="none">KHU VỰC 1 ĐIỂM</text>
+            <text x="128" y="385" fill="var(--court-line)" font-size="13" font-weight="bold" text-anchor="middle" pointer-events="none">KHU VỰC 2 ĐIỂM (6,75m)</text>
+            <text x="300" y="226" fill="var(--court-rim)" font-size="11" font-weight="bold" text-anchor="middle" pointer-events="none">Vạch ném phạt 5,80m</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="zone-pills">
+            ${Object.keys(COURT_ZONES).map(key => `
+              <button type="button" onclick="selectCourtZone('${key}')" class="zone-pill ${state.activeCourtZone === key ? `is-active` : ``}">
+                ${COURT_ZONES[key].badge}
+              </button>
+            `).join(``)}
+          </div>
+
+          <div class="callout-panel">
+            <span class="chip" data-status="info" style="margin-bottom:var(--space-sm);">${z.badge}</span>
+            <h5 class="sub-heading">${z.title}</h5>
+            <p style="margin:0; line-height:1.6;">${z.desc}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col-grid">
+      <article class="card">
+        <h4 class="section-heading" style="margin-bottom:var(--space-md);"><i class="ti ti-ball-basketball"></i> Trang thiết bị, Đội bóng &amp; Nhân sự</h4>
+        <ul class="bullet-list" style="margin-top:0;">
+          <li><strong>Bóng thi đấu 3×3:</strong> Kích thước bằng bóng số 6 (chu vi 720–740 mm) nhưng trọng lượng bằng bóng số 7 (580–620 g), màu vàng – xanh dương giúp chống gió và dễ quan sát ngoài trời.</li>
+          <li><strong>Đội hình (Điều 4):</strong> Tối đa <strong>4 VĐV</strong> (3 VĐV thi đấu trên sân + 1 dự bị). <strong>Không cho phép HLV</strong> có mặt trên sân hay chỉ đạo từ khu vực khán giả.</li>
+          <li><strong>Tổ trọng tài (Điều 45):</strong> Gồm <strong>2 trọng tài chính</strong> và <strong>3 thư kí</strong> (thư kí biên bản, người bấm giờ trận đấu, người bấm đồng hồ 12 giây).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h4 class="section-heading" style="margin-bottom:var(--space-md);"><i class="ti ti-trophy"></i> Thời gian thi đấu &amp; Cách xác định đội thắng</h4>
+        <ul class="bullet-list" style="margin-top:0;">
+          <li><strong>Bắt đầu trận đấu:</strong> Tung đồng xu chọn quyền kiểm soát bóng đầu trận hoặc đầu hiệp phụ.</li>
+          <li><strong>Thời gian chính thức (10 phút):</strong> Đồng hồ dừng khi bóng chết và ném phạt. Nếu đội nào chạm mốc <strong>21 điểm hoặc hơn</strong> trước khi hết 10 phút sẽ thắng ngay lập tức.</li>
+          <li><strong>Hiệp phụ (nếu hoà sau 10 phút):</strong> Nghỉ 1 phút trước hiệp phụ. Đội nào ghi được thêm <strong>2 điểm trước</strong> trong hiệp phụ sẽ giành chiến thắng.</li>
+        </ul>
+      </article>
+    </section>
+  `;
+}
+
+function selectCourtZone(key) {
+  if (!COURT_ZONES[key]) return;
+  state.activeCourtZone = key;
+  renderLesson(state.currentIndex);
+  persistAppState();
+}
+
+/* -------------------- TIẾT 6 -------------------- */
+function getLesson6HTML() {
+  return `
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num"><i class="ti ti-gavel"></i></span>
+          <h4 class="section-heading">Quy định về lỗi và hình thức xử phạt ném phạt (Điều 41, 43)</h4>
+        </div>
+      </div>
+      <p class="lede" style="margin-top:0; margin-bottom:var(--space-md);">
+        Trong bóng rổ 3×3, VĐV <strong>không bị truất quyền vì số lỗi cá nhân</strong> (trừ khi phạm 2 lỗi phản tinh thần thể thao hoặc hành vi bạo lực), mà tính dồn vào <strong>lỗi đồng đội</strong>:
+      </p>
+
+      <div class="card-grid" style="margin-bottom:var(--space-md);">
+        <article class="status-card" data-status="ok">
+          <span class="chip" style="margin-bottom:var(--space-sm);">Lỗi đồng đội thứ 1 – 6</span>
+          <h5 class="sub-heading">Chưa phạt lỗi đồng đội</h5>
+          <p class="muted-note" style="margin:0;">Chỉ ném phạt nếu phạm lỗi khi đối phương đang ném rổ: <strong>1 quả</strong> nếu ném trong cung 1 điểm; <strong>2 quả</strong> nếu ném ngoài cung 2 điểm (hoặc tính điểm + 1 quả phạt nếu bóng đã vào rổ).</p>
+        </article>
+
+        <article class="status-card" data-status="warn">
+          <span class="chip" data-status="warn" style="margin-bottom:var(--space-sm);">Lỗi đồng đội thứ 7, 8, 9</span>
+          <h5 class="sub-heading">Phạt 2 quả ném phạt</h5>
+          <p class="muted-note" style="margin:0;">Mọi lỗi phòng thủ của đội đã chạm mốc lỗi thứ 7, 8 hoặc 9 đều khiến đối phương được hưởng <strong>2 quả ném phạt</strong> (kể cả lỗi không phải tình huống ném rổ).</p>
+        </article>
+
+        <article class="status-card" data-status="alert">
+          <span class="chip" data-status="alert" style="margin-bottom:var(--space-sm);">Từ lỗi đồng đội thứ 10 trở đi</span>
+          <h5 class="sub-heading">2 Quả phạt + Quyền giữ bóng</h5>
+          <p class="muted-note" style="margin:0;">Hình phạt nặng nhất: Đối phương được ném <strong>2 quả phạt</strong> VÀ tiếp tục được <strong>quyền kiểm soát bóng</strong> tấn công ngay sau đó.</p>
+        </article>
+      </div>
+
+      <div class="callout-panel">
+        <ul class="bullet-list" style="margin:0;">
+          <li><strong>Lỗi kĩ thuật:</strong> Phạt <strong>1 quả ném phạt</strong>. Nếu lỗi của đội phòng thủ, đồng hồ 12s đặt lại 12s; nếu lỗi của đội tấn công, đồng hồ 12s chạy tiếp phần thời gian còn lại.</li>
+          <li><strong>Lỗi phản tinh thần thể thao (U):</strong> Tính 2 lỗi vào lỗi đồng đội; lần 1 phạt 2 quả ném phạt (không mất bóng), lần 2 bị truất quyền thi đấu (phạt 2 quả + mất quyền kiểm soát bóng).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="two-col-grid">
+      <article class="card">
+        <h4 class="section-heading" style="margin-bottom:var(--space-md);"><i class="ti ti-arrows-left-right"></i> Cách chơi bóng &amp; Chuyển trạng thái (Điều 17, 30)</h4>
+        <ul class="bullet-list" style="margin-top:0;">
+          <li><strong>Sau khi bóng vào rổ:</strong> Đội không ghi điểm dẫn hoặc chuyền trực tiếp từ dưới rổ ra ngoài vạch 2 điểm (đội phòng thủ không được cản trong bán kính 1,25 m).</li>
+          <li><strong>Bật bảng / Cướp bóng:</strong> Nếu đội tấn công bắt lại bóng bật bảng thì được tấn công tiếp ngay. Nếu đội phòng thủ bắt hoặc cướp được bóng, <strong>bắt buộc đưa bóng ra ngoài vạch 2 điểm</strong> (cả 2 chân ngoài vạch) mới được tấn công.</li>
+          <li><strong>Giao bóng (Check-ball) &amp; Nhảy tranh bóng:</strong> Bóng chết giao bóng tại đỉnh vòng cung 2 điểm. Tình huống nhảy tranh bóng luôn trao quyền kiểm soát cho <strong>đội phòng thủ</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h4 class="section-heading" style="margin-bottom:var(--space-md);"><i class="ti ti-stopwatch"></i> Luật tấn công 12 giây &amp; Lỗi 5 giây (Điều 27, 29)</h4>
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+          <div class="status-card" data-status="info">
+            <h5 class="sub-heading">1. Đồng hồ tấn công 12 giây</h5>
+            <p class="muted-note" style="margin:0;">Đội tấn công phải thực hiện cú ném rổ chạm vành rổ trong vòng <strong>12 giây</strong> kể từ khi kiểm soát bóng (sau check-ball hoặc nhận bóng dưới rổ).</p>
+          </div>
+          <div class="status-card" data-status="warn">
+            <h5 class="sub-heading">2. Lỗi quay lưng quá 5 giây</h5>
+            <p class="muted-note" style="margin:0;">VĐV tấn công dẫn bóng bên trong khu vực vòng cung và <strong>quay lưng về phía rổ từ 5 giây trở lên</strong> sẽ bị thổi phạm luật.</p>
+          </div>
+          <div class="status-card" data-status="alert">
+            <h5 class="sub-heading">3. Chơi tiêu cực (khi không có đồng hồ 12s)</h5>
+            <p class="muted-note" style="margin:0;">Nếu đội tấn công cố tình trì hoãn không ném rổ, trọng tài sẽ cảnh cáo và ra kí hiệu đếm ngược <strong>5 giây cuối</strong>.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  `;
+}
+
+/* -------------------- TIẾT 7 -------------------- */
+function getLesson7HTML() {
+  return `
+    <section class="card">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-num"><i class="ti ti-users"></i></span>
+          <h4 class="section-heading">Phân công vị trí &amp; Nhiệm vụ tổ trọng tài 3×3</h4>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="status-card" data-status="info">
+          <span class="chip" data-status="info" style="margin-bottom:var(--space-sm);">Trọng tài trước</span>
+          <h5 class="sub-heading">Sau biên cuối sân (phía cột rổ)</h5>
+          <p class="muted-note" style="margin:0;">Đứng phía bên trái theo hướng chính diện bảng rổ. Phụ trách biên cuối sân phía cột rổ, biên dọc gần nhất và <strong>điều hành các pha ném phạt</strong>.</p>
+        </article>
+
+        <article class="status-card" data-status="ok">
+          <span class="chip" style="margin-bottom:var(--space-sm);">Trọng tài sau</span>
+          <h5 class="sub-heading">Gần biên cuối sân (đối diện cột rổ)</h5>
+          <p class="muted-note" style="margin:0;">Đứng phía bên phải theo hướng chính diện bảng rổ. Theo dõi đồng hồ trận đấu, đồng hồ 12s, <strong>ra kí hiệu tính điểm</strong> và thủ tục giao bóng check-ball.</p>
+        </article>
+
+        <article class="status-card" data-status="warn">
+          <span class="chip" data-status="warn" style="margin-bottom:var(--space-sm);">Bàn thư kí (3 người)</span>
+          <h5 class="sub-heading">Góc ngoài bên trái chính diện rổ</h5>
+          <p class="muted-note" style="margin:0;">Gồm: (1) Thư kí ghi biên bản điểm số &amp; lỗi đồng đội; (2) Người điều khiển đồng hồ thi đấu 10 phút; (3) Người điều khiển đồng hồ 12 giây.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <span class="chip" data-status="info">Thẻ ghi nhớ tương tác (14 kí hiệu)</span>
+          <h4 class="section-heading" style="margin-top:var(--space-xs);">Hệ thống kí hiệu tay của trọng tài Bóng rổ 3×3</h4>
+        </div>
+        <span class="muted-note">Nhấn vào từng thẻ để lật xem động tác chuẩn</span>
+      </div>
+
+      <div class="flashcard-grid">
+        ${REFEREE_SIGNALS.map(sig => {
+          const isFlipped = !!state.flippedCards[sig.id];
+          const chipStatus = sig.category === `Ghi điểm` ? `` : (sig.category === `Phạm luật` ? `warn` : `alert`);
+          return `
+            <button type="button" onclick="toggleFlashcard(${sig.id})" class="flashcard-btn ${isFlipped ? `is-flipped` : ``}" aria-pressed="${isFlipped ? `true` : `false`}">
+              <span class="flashcard-inner">
+                <span class="flashcard-face flashcard-front">
+                  <span class="chip" ${chipStatus ? `data-status="${chipStatus}"` : ``}>${sig.category}</span>
+                  <svg viewBox="0 0 100 100" class="flashcard-svg" aria-hidden="true">${sig.svg}</svg>
+                  <div>
+                    <div class="sub-heading" style="margin-bottom:2px;">${sig.name}</div>
+                    <span class="kpi-unit" style="color:var(--primary); font-weight:700;">Chạm để xem mô tả</span>
+                  </div>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="chip" data-status="info">${sig.name}</span>
+                  <span style="font-size:0.9375rem; line-height:1.5;">${sig.gesture}</span>
+                  <span class="kpi-unit" style="color:var(--surface-container);">Luật FIBA 3×3</span>
+                </span>
+              </span>
+            </button>
+          `;
+        }).join(``)}
+      </div>
+    </section>
+  `;
+}
+
+function toggleFlashcard(id) {
+  state.flippedCards[id] = !state.flippedCards[id];
+  renderLesson(state.currentIndex);
+  persistAppState();
+}
+
+/* -------------------- KIỂM TRA – ĐÁNH GIÁ & PHIẾU KẾT QUẢ -------------------- */
+function getScoreGrade(score) {
+  if (score >= 9) return { label: `Xuất sắc`, status: `ok` };
+  if (score >= 8) return { label: `Giỏi`, status: `ok` };
+  if (score >= 6.5) return { label: `Khá`, status: `info` };
+  if (score >= 5) return { label: `Trung bình`, status: `warn` };
+  return { label: `Cần cố gắng`, status: `alert` };
+}
+
+function getQuizHTML() {
+  const totalItems = CURRICULUM.length;
+  const doneCount = state.completedLessons.length;
+  const pct = Math.round((doneCount / totalItems) * 100);
+  const grade = state.quizScore !== null ? getScoreGrade(state.quizScore) : null;
+
+  return `
+    <section class="hero-banner">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <div>
+          <span class="chip" data-status="info">Bài kiểm tra tổng kết • SCORM Graded</span>
+          <h3 class="hero-title">Đánh giá kiến thức GDTC 12 – Bóng rổ</h3>
+          <p class="lede">Gồm 10 câu hỏi trắc nghiệm khách quan (1 điểm/câu). Sau khi bấm <strong>Nộp bài</strong>, hệ thống tự động chấm điểm, xuất Phiếu kết quả học tập và chụp lưu file ảnh PNG về máy.</p>
+        </div>
+        ${state.quizSubmitted ? `
+          <div class="kpi-tile" data-status="ok" style="min-width:170px; text-align:center;">
+            <div class="kpi-label">Điểm số của bạn</div>
+            <div class="kpi-value">${state.quizScore} / 10</div>
+            <div class="kpi-unit">Xếp loại: ${grade.label}</div>
+          </div>
+        ` : ``}
+      </div>
+    </section>
+
+    <!-- Xác nhận thông tin học sinh ngay tại bài kiểm tra -->
+    <section class="card">
+      <h4 class="sub-heading" style="margin-bottom:var(--space-md);"><i class="ti ti-user"></i> Xác nhận thông tin học sinh dự kiểm tra</h4>
+      <div class="calc-row-2">
+        <div class="field-group">
+          <label for="quiz-student-name" class="field-label">Họ và tên học sinh <span class="field-required">*</span></label>
+          <input id="quiz-student-name" type="text" class="field-input" value="${escapeHTML(state.studentName)}" placeholder="Nhập họ tên đầy đủ" oninput="updateStudentInfo('name', this.value)">
+        </div>
+        <div class="field-group">
+          <label for="quiz-student-class" class="field-label">Lớp <span class="field-required">*</span></label>
+          <input id="quiz-student-class" type="text" class="field-input" value="${escapeHTML(state.studentClass)}" placeholder="VD: 12A1" oninput="updateStudentInfo('className', this.value)">
+        </div>
+      </div>
+      <div id="quiz-validation-error" class="field-error-text hidden" style="margin-top:var(--space-sm);"></div>
+    </section>
+
+    ${state.quizSubmitted ? renderResultCertificateHTML(doneCount, totalItems, pct, grade) : ``}
+
+    <section style="display:flex; flex-direction:column; gap:var(--space-md);">
+      ${QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = state.userAnswers[qIdx];
+        return `
+          <article class="card">
+            <div style="display:flex; align-items:flex-start; gap:var(--space-sm);">
+              <span class="section-num">${qIdx + 1}</span>
+              <h5 class="sub-heading" style="margin:4px 0 0 0;">${item.q}</h5>
+            </div>
+
+            <div class="quiz-options">
+              ${item.options.map((opt, oIdx) => {
+                let cls = ``;
+                let icon = `ti-circle`;
+                if (!state.quizSubmitted && chosen === oIdx) {
+                  cls = `is-selected`;
+                  icon = `ti-circle-dot`;
+                } else if (state.quizSubmitted) {
+                  if (oIdx === item.answer) {
+                    cls = `is-correct`;
+                    icon = `ti-circle-check`;
+                  } else if (chosen === oIdx && chosen !== item.answer) {
+                    cls = `is-wrong`;
+                    icon = `ti-circle-x`;
+                  }
+                }
+                return `
+                  <button type="button" onclick="selectQuizOption(${qIdx}, ${oIdx})" ${state.quizSubmitted ? `disabled` : ``} class="quiz-option-btn ${cls}">
+                    <i class="ti ${icon}"></i>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+
+            ${state.quizSubmitted ? `
+              <div class="status-card" data-status="${chosen === item.answer ? `ok` : `warn`}" style="margin-top:var(--space-md);">
+                <strong>Giải thích:</strong> ${item.explain}
+              </div>
+            ` : ``}
+          </article>
+        `;
+      }).join(``)}
+    </section>
+
+    <section style="display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-md); padding:var(--space-md) 0;">
+      ${!state.quizSubmitted ? `
+        <button type="button" class="btn btn-primary" style="min-height:48px; padding:var(--space-sm) var(--space-xl);" onclick="submitQuiz()">
+          <i class="ti ti-send"></i> Nộp bài
+        </button>
+      ` : `
+        <button type="button" class="btn btn-secondary" onclick="downloadCertificateImage()">
+          <i class="ti ti-download"></i> Tải lại ảnh Phiếu kết quả (.png)
+        </button>
+        <button type="button" class="btn btn-success" onclick="openSubmitDrivePanel()">
+          <i class="ti ti-cloud-upload"></i> Gửi File ảnh
+        </button>
+        <button type="button" class="btn btn-ghost" onclick="retryQuiz()">
+          <i class="ti ti-refresh"></i> Làm lại bài kiểm tra
+        </button>
+      `}
+    </section>
+  `;
+}
+
+function renderResultCertificateHTML(doneCount, totalItems, pct, grade) {
+  return `
+    <section id="result-certificate" class="certificate-card" aria-label="Phiếu kết quả học tập">
+      <div class="cert-header">
+        <div>
+          <div class="brand-kicker">TRƯỜNG THPT HUỲNH TẤN PHÁT • E-LEARNING GDTC 12</div>
+          <h4 class="section-heading" style="margin-top:var(--space-xs);">PHIẾU KẾT QUẢ HỌC TẬP – BÓNG RỔ</h4>
+          <p class="muted-note" style="margin:4px 0 0 0;">Mã phiếu: <strong>${escapeHTML(state.quizCode)}</strong> • Thời gian nộp: ${escapeHTML(state.quizCompletedAt)}</p>
+        </div>
+        <span class="chip" data-status="${grade.status}">
+          <i class="ti ti-award"></i> Xếp loại: ${grade.label}
+        </span>
+      </div>
+
+      <div class="cert-info-grid">
+        <div>
+          <div class="kpi-label">Họ và tên học sinh</div>
+          <div class="sub-heading" style="margin:2px 0 0 0;">${escapeHTML(state.studentName)}</div>
+        </div>
+        <div>
+          <div class="kpi-label">Lớp</div>
+          <div class="sub-heading" style="margin:2px 0 0 0;">${escapeHTML(state.studentClass)}</div>
+        </div>
+        <div>
+          <div class="kpi-label">Điểm trắc nghiệm</div>
+          <div class="sub-heading" style="margin:2px 0 0 0; color:var(--tertiary);">${state.quizScore} / 10 điểm (${state.quizScore}/10 câu đúng)</div>
+        </div>
+        <div>
+          <div class="kpi-label">Tiến độ bài giảng</div>
+          <div class="sub-heading" style="margin:2px 0 0 0;">${doneCount}/${totalItems} mục (${pct}%)</div>
+        </div>
+      </div>
+
+      <div class="field-label">Chi tiết kết quả 10 câu hỏi:</div>
+      <div class="cert-q-strip">
+        ${QUIZ_QUESTIONS.map((q, idx) => {
+          const isOk = state.userAnswers[idx] === q.answer;
+          return `<div class="cert-q-pill ${isOk ? `ok` : `no`}">Câu ${idx + 1}: ${isOk ? `Đúng` : `Sai`}</div>`;
+        }).join(``)}
+      </div>
+
+      ${lastDownloadedFilename ? `
+        <div class="callout-panel" style="margin-top:var(--space-md);">
+          <i class="ti ti-photo-check"></i> Đã chụp và lưu ảnh phiếu kết quả về máy: <strong>${escapeHTML(lastDownloadedFilename)}</strong>
+        </div>
+      ` : ``}
+
+      <!-- (4) Nút Gửi File ảnh & Tải ảnh -->
+      <div class="cert-actions">
+        <button type="button" class="btn btn-success" onclick="openSubmitDrivePanel()">
+          <i class="ti ti-cloud-upload"></i> Gửi File ảnh
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="downloadCertificateImage()">
+          <i class="ti ti-download"></i> Tải ảnh Phiếu kết quả (.png)
+        </button>
+      </div>
+
+      <div id="submit-drive-panel" class="submit-drive-panel ${showDriveGuide ? `` : `hidden`}">
+        <h5 class="sub-heading" style="margin-bottom:var(--space-xs);"><i class="ti ti-cloud-upload"></i> Nộp File ảnh kết quả lên Google Drive giáo viên</h5>
+        <p style="margin:0 0 var(--space-sm) 0;">
+          Thực hiện 2 bước sau để gửi tệp ảnh PNG vừa tải về máy qua Google Form của giáo viên:
+        </p>
+        <ol style="margin:0 0 var(--space-sm) 0; padding-left:var(--space-lg);">
+          <li>Kiểm tra tệp ảnh kết quả <strong>${escapeHTML(lastDownloadedFilename || buildCertFilename())}</strong> đã lưu trong thư mục Tải xuống (Downloads) trên máy.</li>
+          <li>Sao chép địa chỉ Google Form bên dưới, mở tab trình duyệt mới, dán địa chỉ để truy cập biểu mẫu và tải lên tệp ảnh vừa lưu:</li>
+        </ol>
+        <div class="form-url-box">
+          <span class="form-url-text">${GOOGLE_FORM_SHORT_LINK}</span>
+          <button type="button" class="btn btn-primary" onclick="copyGoogleFormLink()">
+            <i class="ti ti-copy"></i> Sao chép liên kết Google Form
+          </button>
+        </div>
+        <div id="copy-link-feedback" class="muted-note" style="font-weight:600;"></div>
+      </div>
+    </section>
+  `;
+}
+
+function selectQuizOption(qIdx, oIdx) {
+  if (state.quizSubmitted) return;
+  state.userAnswers[qIdx] = oIdx;
+  renderLesson(state.currentIndex);
+  persistAppState();
+}
+
+function submitQuiz() {
+  const errEl = document.getElementById(`quiz-validation-error`);
+  const nameInput = document.getElementById(`quiz-student-name`) || document.getElementById(`global-student-name`);
+  const classInput = document.getElementById(`quiz-student-class`) || document.getElementById(`global-student-class`);
+
+  const studentName = state.studentName.trim();
+  const studentClass = state.studentClass.trim();
+
+  if (!studentName || !studentClass) {
+    if (nameInput && !studentName) nameInput.classList.add(`is-error`);
+    if (classInput && !studentClass) classInput.classList.add(`is-error`);
+    if (errEl) {
+      errEl.textContent = `Vui lòng nhập đầy đủ Họ và tên học sinh và Lớp trước khi bấm Nộp bài.`;
+      errEl.classList.remove(`hidden`);
+    }
+    if (!studentName && nameInput) nameInput.focus();
+    else if (!studentClass && classInput) classInput.focus();
+    showToast(`Thiếu thông tin Họ tên học sinh hoặc Lớp!`, `ti-alert-triangle`);
+    return;
+  }
+
+  const unanswered = [];
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    if (state.userAnswers[i] === undefined) unanswered.push(i + 1);
+  }
+  if (unanswered.length > 0) {
+    if (errEl) {
+      errEl.textContent = `Bạn chưa chọn đáp án ở câu: ${unanswered.join(`, `)}. Vui lòng hoàn thành đủ 10 câu hỏi.`;
+      errEl.classList.remove(`hidden`);
+    }
+    showToast(`Còn ${unanswered.length} câu hỏi chưa trả lời!`, `ti-alert-triangle`);
+    return;
+  }
+
+  let score = 0;
+  QUIZ_QUESTIONS.forEach((q, idx) => {
+    if (state.userAnswers[idx] === q.answer) score++;
+  });
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2, `0`);
+  state.quizScore = score;
+  state.quizSubmitted = true;
+  state.quizCompletedAt = `${pad(now.getHours())}:${pad(now.getMinutes())} – ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+  state.quizCode = `BR12-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+  showDriveGuide = false;
+
+  if (!state.completedLessons.includes(`quiz`)) {
+    state.completedLessons.push(`quiz`);
+  }
+
+  lastDownloadedFilename = buildCertFilename();
+  updateProgressUI();
+  renderSidebar();
+  renderLesson(state.currentIndex);
+  persistAppState();
+
+  /* Auto-capture & save certificate PNG screenshot (Requirement 2) */
+  downloadCertificateImage();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+  showToast(`Đã nộp bài (${score}/10 điểm) và tự động lưu ảnh Phiếu kết quả!`, `ti-award`);
+}
+
+function retryQuiz() {
+  state.quizSubmitted = false;
+  state.userAnswers = {};
+  state.quizScore = null;
+  state.quizCompletedAt = ``;
+  state.quizCode = ``;
+  lastDownloadedFilename = ``;
+  showDriveGuide = false;
+  renderLesson(state.currentIndex);
+  persistAppState();
+  window.scrollTo({ top: 0, behavior: `smooth` });
+}
+
+function openSubmitDrivePanel() {
+  showDriveGuide = true;
+  const panel = document.getElementById(`submit-drive-panel`);
+  if (panel) {
+    panel.classList.remove(`hidden`);
+    panel.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+  }
+}
+
+function copyGoogleFormLink() {
+  const feedback = document.getElementById(`copy-link-feedback`);
+  const textToCopy = GOOGLE_FORM_SHORT_LINK;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      if (feedback) feedback.textContent = `Đã sao chép địa chỉ "${textToCopy}". Hãy mở tab trình duyệt mới, dán địa chỉ và tải lên tệp ảnh kết quả vừa lưu.`;
+      showToast(`Đã sao chép liên kết Google Form!`, `ti-check`);
+    }).catch(() => {
+      if (feedback) feedback.textContent = `Hãy bôi đen và sao chép thủ công địa chỉ: ${textToCopy}`;
+    });
+  } else {
+    if (feedback) feedback.textContent = `Hãy bôi đen và sao chép thủ công địa chỉ: ${textToCopy}`;
+  }
+}
+
+function buildCertFilename() {
+  const safeName = (state.studentName || `HocSinh`).trim().replace(/[^a-zA-Z0-9\u00C0-\u1EF9]+/g, `_`);
+  const safeClass = (state.studentClass || `Lop12`).trim().replace(/[^a-zA-Z0-9]+/g, `_`);
+  return `Phieu_Ket_Qua_GDTC12_${safeName}_${safeClass}.png`;
+}
+
+function getTokenColor(tokenName, fallback) {
+  const val = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+  return val || fallback;
+}
+
+function downloadCertificateImage() {
+  if (!state.quizSubmitted) return;
+  const canvas = document.createElement(`canvas`);
+  canvas.width = 1200;
+  canvas.height = 900;
+  const ctx = canvas.getContext(`2d`);
+  if (!ctx) return;
+
+  const cBg = getTokenColor(`--background`, `white`);
+  const cSurface = getTokenColor(`--surface-container-low`, `#f1f7f8`);
+  const cPrimary = getTokenColor(`--primary`, `#0f7c8a`);
+  const cPrimarySoft = getTokenColor(`--primary-container`, `#e3f1f3`);
+  const cPrimaryInk = getTokenColor(`--on-primary-container`, `#0a5560`);
+  const cText = getTokenColor(`--on-surface`, `#1b2b33`);
+  const cMuted = getTokenColor(`--on-surface-variant`, `#46585f`);
+  const cBorder = getTokenColor(`--outline-variant`, `#d5e3e5`);
+  const cOk = getTokenColor(`--tertiary`, `#2e7d4f`);
+  const cOkSoft = getTokenColor(`--positive-soft`, `#eaf5ee`);
+  const cErr = getTokenColor(`--error`, `#b3261e`);
+  const cErrSoft = getTokenColor(`--error-soft`, `#fbeceb`);
+
+  /* Background & outer frame */
+  ctx.fillStyle = cBg;
+  ctx.fillRect(0, 0, 1200, 900);
+
+  ctx.strokeStyle = cPrimary;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(24, 24, 1152, 852);
+
+  /* Top Accent Bar */
+  ctx.fillStyle = cPrimary;
+  ctx.fillRect(24, 24, 1152, 16);
+
+  /* Header */
+  ctx.fillStyle = cPrimary;
+  ctx.font = `700 18px Figtree, sans-serif`;
+  ctx.fillText(`TRƯỜNG THPT HUỲNH TẤN PHÁT • HỆ THỐNG E-LEARNING vnEdu`, 64, 88);
+
+  ctx.fillStyle = cText;
+  ctx.font = `800 34px Figtree, sans-serif`;
+  ctx.fillText(`PHIẾU KẾT QUẢ HỌC TẬP – GDTC 12: BÓNG RỔ`, 64, 134);
+
+  ctx.fillStyle = cMuted;
+  ctx.font = `400 18px Figtree, sans-serif`;
+  ctx.fillText(`Mã phiếu: ${state.quizCode}   •   Thời gian nộp bài: ${state.quizCompletedAt}`, 64, 168);
+
+  /* Divider */
+  ctx.strokeStyle = cBorder;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(64, 192);
+  ctx.lineTo(1136, 192);
+  ctx.stroke();
+
+  /* Student Info Card */
+  ctx.fillStyle = cSurface;
+  ctx.fillRect(64, 218, 1072, 146);
+  ctx.strokeStyle = cBorder;
+  ctx.strokeRect(64, 218, 1072, 146);
+
+  ctx.fillStyle = cMuted;
+  ctx.font = `700 15px Figtree, sans-serif`;
+  ctx.fillText(`HỌ VÀ TÊN HỌC SINH`, 96, 256);
+  ctx.fillText(`LỚP`, 760, 256);
+
+  ctx.fillStyle = cText;
+  ctx.font = `800 28px Figtree, sans-serif`;
+  ctx.fillText(state.studentName.trim(), 96, 298);
+  ctx.fillText(state.studentClass.trim(), 760, 298);
+
+  ctx.fillStyle = cMuted;
+  ctx.font = `400 17px Figtree, sans-serif`;
+  ctx.fillText(`Chương trình GDPT 2018 – Bộ sách Kết nối tri thức với cuộc sống 12`, 96, 338);
+
+  /* Score & Progress KPI Tiles */
+  const grade = getScoreGrade(state.quizScore);
+  const doneCount = state.completedLessons.length;
+  const totalItems = CURRICULUM.length;
+  const pct = Math.round((doneCount / totalItems) * 100);
+
+  /* Box 1: Score */
+  ctx.fillStyle = cOkSoft;
+  ctx.fillRect(64, 390, 340, 150);
+  ctx.fillStyle = cOk;
+  ctx.fillRect(64, 390, 8, 150);
+  ctx.font = `700 16px Figtree, sans-serif`;
+  ctx.fillText(`ĐIỂM KIỂM TRA`, 94, 430);
+  ctx.font = `800 52px Figtree, sans-serif`;
+  ctx.fillText(`${state.quizScore} / 10`, 94, 495);
+  ctx.font = `600 16px Figtree, sans-serif`;
+  ctx.fillText(`Số câu đúng: ${state.quizScore}/10 câu`, 94, 524);
+
+  /* Box 2: Classification */
+  ctx.fillStyle = cPrimarySoft;
+  ctx.fillRect(430, 390, 340, 150);
+  ctx.fillStyle = cPrimary;
+  ctx.fillRect(430, 390, 8, 150);
+  ctx.fillStyle = cPrimaryInk;
+  ctx.font = `700 16px Figtree, sans-serif`;
+  ctx.fillText(`XẾP LOẠI HỌC LỰC`, 460, 430);
+  ctx.font = `800 38px Figtree, sans-serif`;
+  ctx.fillText(grade.label, 460, 490);
+  ctx.font = `600 16px Figtree, sans-serif`;
+  ctx.fillText(`Trạng thái: Đã nộp bài`, 460, 524);
+
+  /* Box 3: Progress */
+  ctx.fillStyle = cSurface;
+  ctx.fillRect(796, 390, 340, 150);
+  ctx.fillStyle = cPrimary;
+  ctx.fillRect(796, 390, 8, 150);
+  ctx.fillStyle = cMuted;
+  ctx.font = `700 16px Figtree, sans-serif`;
+  ctx.fillText(`TIẾN ĐỘ BÀI GIẢNG`, 826, 430);
+  ctx.fillStyle = cText;
+  ctx.font = `800 44px Figtree, sans-serif`;
+  ctx.fillText(`${pct}%`, 826, 492);
+  ctx.font = `600 16px Figtree, sans-serif`;
+  ctx.fillText(`Hoàn thành ${doneCount}/${totalItems} nội dung`, 826, 524);
+
+  /* 10 Questions Grid */
+  ctx.fillStyle = cText;
+  ctx.font = `700 18px Figtree, sans-serif`;
+  ctx.fillText(`CHI TIẾT KẾT QUẢ 10 CÂU TRẮC NGHIỆM:`, 64, 588);
+
+  for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+    const col = i % 5;
+    const row = Math.floor(i / 5);
+    const bx = 64 + col * 218;
+    const by = 610 + row * 78;
+    const isOk = state.userAnswers[i] === QUIZ_QUESTIONS[i].answer;
+
+    ctx.fillStyle = isOk ? cOkSoft : cErrSoft;
+    ctx.fillRect(bx, by, 202, 60);
+    ctx.strokeStyle = isOk ? cOk : cErr;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx, by, 202, 60);
+
+    ctx.fillStyle = isOk ? cOk : cErr;
+    ctx.font = `700 18px Figtree, sans-serif`;
+    ctx.fillText(`Câu ${i + 1}: ${isOk ? `Đúng` : `Sai`}`, bx + 20, by + 37);
+  }
+
+  /* Footer */
+  ctx.fillStyle = cMuted;
+  ctx.font = `400 16px Figtree, sans-serif`;
+  ctx.fillText(`Phiếu được tạo tự động từ Bài giảng E-Learning GDTC 12: Bóng rổ (SCORM 1.2).`, 64, 825);
+  ctx.fillText(`Học sinh lưu tệp ảnh này và gửi lên Google Form giáo viên để xác nhận hoàn thành.`, 64, 850);
+
+  const fileName = buildCertFilename();
+  lastDownloadedFilename = fileName;
+
+  const dataUrl = canvas.toDataURL(`image/png`);
+  if (!dataUrl || typeof dataUrl !== `string`) return;
+  const base64 = dataUrl.indexOf(`,`) >= 0 ? dataUrl.split(`,`)[1] : ``;
+
+  if (base64 && window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: base64,
+      contentType: `image/png`,
+      encoding: `base64`,
+      filename: fileName
+    });
+  } else if (dataUrl.indexOf(`data:image/png`) === 0) {
+    const link = document.createElement(`a`);
+    link.href = dataUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+}
+</script>
+</body>
+</html>
